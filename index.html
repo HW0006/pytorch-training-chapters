@@ -1,0 +1,1746 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Train Your Own Model · 訓練你自己的模型 — Python + PyTorch Visual Chapters</title>
+<style>
+:root{
+  --bg:#17181B; --panel:#202227; --panel2:#26282F; --ink:#F4F1EA; --ink2:#B9BDC6; --line:#33363E;
+  --terra:#F0905A; --terra-bg:#33231A; --teal:#5FC9B0; --teal-bg:#1B2E2A; --gold:#F2C94C; --gold-bg:#332B14;
+  --plum:#E89AC4; --plum-bg:#2E2130; --blue:#8AB8E8; --blue-bg:#1D2A3D; --green:#9AD17A; --green-bg:#22331A;
+  --done:#7BD88F; --done-bg:#1E3324; --shadow:0 10px 28px rgba(0,0,0,.45);
+  --code-bg:#0D0E11;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:18px;line-height:1.65;-webkit-text-size-adjust:100%;
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:54px 54px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+header.top{padding:28px 4px 8px;text-align:left}
+.kicker{display:inline-block;background:var(--terra);color:#1C1712;font-weight:800;font-size:.82rem;letter-spacing:.06em;padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.15;margin:16px 0 6px;font-weight:900;letter-spacing:-.01em}
+h1 .zh{display:block;font-size:.62em;margin-top:6px;font-weight:800}
+.byline{color:var(--ink2);font-size:1.02rem;margin:0 0 4px}
+.part-label{font-size:1.25rem;font-weight:900;color:var(--terra);margin:2px 0 18px}
+.howto{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 8px;box-shadow:var(--shadow)}
+.howto p{margin:4px 0}
+.howto .zh{color:var(--ink2)}
+.bigpicture{background:var(--teal-bg);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0 4px}
+.bigpicture h2{margin:0 0 6px;font-size:1.2rem;color:var(--teal)}
+.bigpicture p{margin:4px 0}
+.progress{position:sticky;top:0;z-index:20;background:rgba(23,24,27,.94);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.progress-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.progress-text{font-weight:800;font-size:1rem}
+.progress-bar{flex:1;min-width:140px;height:14px;background:#2C2E35;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--done);border-radius:999px;transition:width .35s ease}
+.reset-btn{background:none;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:700;cursor:pointer;min-height:40px}
+section.part{margin-top:44px}
+.part-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--terra);padding-bottom:8px;margin-bottom:20px}
+.part-head h2{margin:0;font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:900}
+.part-head .zh{color:var(--ink2);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.card.is-done{border-color:var(--done);background:linear-gradient(0deg,var(--done-bg),var(--done-bg)),var(--panel)}
+.card-top{display:flex;gap:14px;align-items:flex-start}
+.ch-num{flex:0 0 auto;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#1C1712}
+.c1{background:#F0905A}.c2{background:#5FC9B0}.c3{background:#F2C94C}.c4{background:#8AB8E8}.c5{background:#E89AC4}.c6{background:#F0905A}.c7{background:#5FC9B0}.c8{background:#F2C94C}.c9{background:#E86A5E}.c10{background:#8AB8E8}.c11{background:#9AD17A}.c12{background:#E89AC4}.c13{background:#5FC9B0}.c14{background:#F2C94C}.c15{background:#F0905A}.c16{background:#8AB8E8}.c17{background:#9AD17A}.c18{background:#E86A5E}.c19{background:#E89AC4}
+.c20{background:#F0905A}.c21{background:#5FC9B0}.c22{background:#F2C94C}.c23{background:#8AB8E8}.c24{background:#E89AC4}.c25{background:#9AD17A}.c26{background:#E86A5E}.c27{background:#F0905A}.c28{background:#5FC9B0}.c29{background:#F2C94C}.c30{background:#8AB8E8}.c31{background:#9AD17A}.c32{background:#E86A5E}
+.card h3{margin:0;font-size:1.28rem;line-height:1.3;font-weight:900}
+.card h3 .zh{display:block;font-size:.92em;color:var(--ink2);font-weight:800;margin-top:2px}
+.diagram{padding:6px 4px 0;display:flex;justify-content:center}
+.diagram svg{max-width:100%;height:auto}
+.block{border-radius:10px;padding:12px 14px}
+.block .label{font-size:.82rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.block p{margin:3px 0}
+.block .zh{color:var(--ink2)}
+.b-one{background:var(--blue-bg)} .b-one .label{color:var(--blue)}
+.b-life{background:var(--gold-bg)} .b-life .label{color:var(--gold)}
+.b-try{background:var(--terra-bg)} .b-try .label{color:var(--terra)}
+.b-rem{background:var(--green-bg)} .b-rem .label{color:var(--green)}
+.b-code{background:var(--plum-bg)} .b-code .label{color:var(--plum)}
+.codebox{position:relative;margin-top:6px}
+.codebox pre{margin:0;background:var(--code-bg);color:#F5EAD8;border-radius:10px;padding:14px;font-size:.8rem;line-height:1.55;overflow-x:auto;border:1px solid var(--line)}
+.codebox code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.14);color:#F5EAD8;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:700;cursor:pointer;min-height:28px;z-index:2}
+.b-rem p{font-weight:700}
+.p-block{background:var(--panel2);border:1px solid var(--line)}
+.b-avoid{background:#33201D} .b-avoid .label{color:#E86A5E}
+.b-core{background:var(--gold-bg);border:2px solid var(--gold)} .b-core .label{color:var(--gold);font-size:.95rem}
+.block ul,.block ol{margin:6px 0 2px;padding-left:22px}
+.block li{margin:4px 0}
+.block li .zh{color:var(--ink2)}
+.done-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:1.02rem;font-weight:800;cursor:pointer;padding:12px}
+.done-btn[aria-pressed="true"]{background:var(--done);border-color:var(--done);color:#12240F}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:var(--ink2);font-size:.95rem}
+footer p{margin:4px 0}
+a{color:var(--terra)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="kicker">PYTHON + PYTORCH · 訓練指南</span>
+  <h1>Train Your Own Model <span class="zh">訓練你自己的模型</span></h1>
+  <p class="byline">Visual chapters with fun real-life examples and mini-projects you can actually do.</p>
+  <p class="byline">圖解章節：好玩的生活比喻，加上你真的可以動手做的小練習。</p>
+  <p class="part-label">32 Chapters · 32 章 — from first Python to the full training pipeline and the big words of training, plus an epilogue on trust and a bonus chapter on debugging RL 從第一行 Python 到完整的訓練流程與訓練大詞，加一章結語談信任，最後再加碼一章：幫 RL 找問題</p>
+
+  <div class="howto">
+    <p><strong>How to use this guide:</strong> Read one card at a time. Look at the picture, read the one sentence, enjoy the life metaphor — then actually do the “Try it.” Training is a hands-on skill. Tap “Mark done” when you finish a chapter.</p>
+    <p class="zh"><strong>怎麼用這份指南：</strong>一次看一張卡。先看圖，再看一句話，再看生活比喻——然後真的去做「動手做」。訓練是手感的技能。完成一章，就點「標記完成」。</p>
+  </div>
+
+  <div class="bigpicture">
+    <h2>The whole training story in one line ／ 整個訓練故事，一句話</h2>
+    <p><strong>Data → Loop (guess → loss → gradient → adjust) → a model that predicts the next token → teach it (SFT, LoRA) → test it (evals) → ship it.</strong></p>
+    <p><strong>資料 → 迴圈（猜 → 損失 → 梯度 → 調整）→ 一個會預測下一個 token 的模型 → 教它（SFT、LoRA）→ 考它（評估）→ 把它秀出來。</strong>這 32 章就是這條路，一站一站走——中段四章把整條前沿流程接起來：預訓練 → 微調 → 後訓練 → RL 環境；接著十一章是訓練時最常聽到的大詞，一個一個拆給你看；接著一章是結語：我們到底能不能相信 LLM，又該怎麼把護欄先建好；最後加碼一章，教你 RL 出問題時怎麼有系統地找原因。</p>
+  </div>
+</header>
+
+<div class="progress" role="region" aria-label="Reading progress 閱讀進度">
+  <div class="progress-row">
+    <span class="progress-text" id="progressText">0 / 32 done · 已完成 0 / 32 章</span>
+    <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="reset-btn" id="resetBtn" type="button">Reset · 重設</button>
+  </div>
+</div>
+
+<!-- ============ PART I ============ -->
+<section class="part" aria-labelledby="part1">
+  <div class="part-head"><h2 id="part1">Part I — The Basics</h2><span class="zh">第一篇 · 基礎功</span></div>
+  <div class="grid">
+
+  <!-- CH 1 -->
+  <article class="card" data-ch="1">
+    <div class="card-top"><div class="ch-num c1">1</div>
+      <h3>Python You Actually Need <span class="zh">你真正需要的 Python</span></h3></div>
+    <div class="diagram" role="img" aria-label="A kitchen cutting board with a knife, a tomato and greens — knife skills before cooking">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="52,92 236,76 268,104 84,122" fill="#B87B45"/>
+        <polygon points="52,92 236,76 268,104 84,122" fill="none" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="84,122 268,104 268,112 84,130" fill="#8A5A33"/>
+        <circle cx="120" cy="90" r="17" fill="#E86A5E" stroke="#26221C" stroke-width="2"/>
+        <path d="M120 74 q2 -7 9 -8" fill="none" stroke="#5C8A3A" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="108" cy="86" r="4" fill="#F5A08E" opacity=".7"/>
+        <path d="M168 82 q14 -12 26 -4 q-8 12 -26 4z" fill="#9AD17A" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M186 96 q12 -10 22 -3 q-7 10 -22 3z" fill="#7BAE4F" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M214 62 L258 44" stroke="#C9CDD4" stroke-width="9" stroke-linecap="round"/>
+        <path d="M214 62 L258 44" stroke="#26221C" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+        <path d="M206 70 L186 92" stroke="#8A5A33" stroke-width="10" stroke-linecap="round"/>
+        <text x="160" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">KNIFE SKILLS FIRST 先練刀工</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>You only need four Python tools to start training: <strong>variables</strong> (named boxes), <strong>lists</strong> (a row of things), <strong>loops</strong> (repeat), and <strong>functions</strong> (named recipes). Everything else can wait.</p>
+      <p class="zh">開始訓練只需要四樣 Python 工具：<strong>變數</strong>（有名字的盒子）、<strong>串列</strong>（一排東西）、<strong>迴圈</strong>（重複做）、<strong>函數</strong>（有名字的食譜）。其他的之後再學就好。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Knife skills before cooking. A chef who can't hold a knife can't cook anything — but you don't need to master the whole kitchen before your first dish.</p>
+      <p class="zh">像廚房基本功：先練刀工再學做菜。刀都拿不好，什麼菜都做不了——但你也不用先學會整個廚房，才能煮第一道菜。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Write a tiny program that sorts your grocery list — eggs, milk, rice, broccoli, tomatoes — shortest word first, and prints it with numbers.</p>
+      <p class="zh">寫一個小程式，幫你的購物清單排序——蛋、牛奶、米、青花菜、番茄——最短的單字排前面，再帶編號印出來。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>groceries = ["eggs", "milk", "rice", "broccoli", "tomatoes"]  # your list 你的清單
+groceries.sort(key=len)  # sort by word length 依單字長度排序
+for i, item in enumerate(groceries, 1):  # loop with numbers 帶編號的迴圈
+    print(i, item)  # print each one 逐項印出</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>If you can loop over a list and change each item, you can already read most training code.</p>
+      <p class="zh">只要你會用迴圈走過一個串列、逐項處理，你已經看得懂大部分訓練程式碼了。</p></div>
+    <button class="done-btn" type="button" data-done="1" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 2 -->
+  <article class="card" data-ch="2">
+    <div class="card-top"><div class="ch-num c2">2</div>
+      <h3>Tensors: Numbers in Boxes <span class="zh">張量：裝數字的盒子</span></h3></div>
+    <div class="diagram" role="img" aria-label="An open box of colorful building bricks arranged in a neat grid, like numbers in a tensor">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="76,58 196,44 244,72 124,88" fill="#3FA08C"/>
+        <polygon points="76,58 196,44 244,72 124,88" fill="none" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="76,58 124,88 124,118 76,88" fill="#2C7263" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="124,88 244,72 244,102 124,118" fill="#35937E" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="104" y="48" width="24" height="14" fill="#F0905A" transform="rotate(-6 116 55)"/>
+          <rect x="140" y="44" width="24" height="14" fill="#F2C94C" transform="rotate(-6 152 51)"/>
+          <rect x="176" y="40" width="24" height="14" fill="#E86A5E" transform="rotate(-6 188 47)"/>
+          <rect x="122" y="64" width="24" height="14" fill="#8AB8E8" transform="rotate(-6 134 71)"/>
+          <rect x="158" y="60" width="24" height="14" fill="#E89AC4" transform="rotate(-6 170 67)"/>
+        </g>
+        <g fill="#26221C" opacity=".55"><circle cx="116" cy="52" r="2.4"/><circle cx="152" cy="48" r="2.4"/><circle cx="188" cy="44" r="2.4"/><circle cx="134" cy="68" r="2.4"/><circle cx="170" cy="64" r="2.4"/></g>
+        <text x="160" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">SHAPE (3, 4) 形狀：一盒數字</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>A tensor is just a box of numbers with a <strong>shape</strong>: one row is shape (7,), a grid is (rows, columns). PyTorch does math on the whole box at once — no loops needed.</p>
+      <p class="zh">張量就是一盒有<strong>形狀</strong>的數字：一排是形狀 (7,)，一格一格的是 (列, 行)。PyTorch 可以一次對整盒數字做數學，不用自己寫迴圈。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>A box of Lego bricks: the box has a shape (how many rows, how many across), and you can count, sort, or weigh the whole box at once.</p>
+      <p class="zh">像一盒樂高積木：盒子有形狀（幾排、每排幾顆），你可以一次數完、排好、秤重整盒。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Make a tensor of your last 7 days of step counts and find the average — no calculator allowed.</p>
+      <p class="zh">把你最近 7 天的步數做成一個張量，算出平均——不准用計算機。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>import torch  # the PyTorch library PyTorch 函式庫
+steps = torch.tensor([8200., 6400., 9100., 5300., 7800., 10200., 6900.])  # 7 days of steps 七天步數
+print(steps.shape)  # shape: torch.Size([7]) 形狀
+print(steps.mean())  # average steps 平均步數
+print(steps.max())  # your best day 最多的一天</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Everything in a model — words, pictures, weights — becomes tensors. Learn the box, and the rest is math on boxes.</p>
+      <p class="zh">模型裡的一切——文字、圖片、權重——最後都變成張量。搞懂盒子，剩下的就是對盒子做數學。</p></div>
+    <button class="done-btn" type="button" data-done="2" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 3 -->
+  <article class="card" data-ch="3">
+    <div class="card-top"><div class="ch-num c3">3</div>
+      <h3>The Training Loop <span class="zh">訓練迴圈</span></h3></div>
+    <div class="diagram" role="img" aria-label="A basketball hoop with a ball arcing toward it and a basket of balls — shoot, miss, adjust">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <line x1="238" y1="18" x2="238" y2="118" stroke="#26221C" stroke-width="5" stroke-linecap="round"/>
+        <rect x="206" y="22" width="64" height="46" rx="4" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/>
+        <rect x="222" y="36" width="32" height="24" rx="3" fill="none" stroke="#E86A5E" stroke-width="3"/>
+        <ellipse cx="238" cy="64" rx="20" ry="6" fill="none" stroke="#E86A5E" stroke-width="4"/>
+        <path d="M226 70 l4 22 M238 71 l0 22 M250 70 l-4 22" stroke="#C9CDD4" stroke-width="2"/>
+        <path d="M96 96 Q150 18 224 52" fill="none" stroke="#F2C94C" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+        <circle cx="196" cy="38" r="13" fill="#F0905A" stroke="#26221C" stroke-width="2"/>
+        <path d="M184 32 q12 6 24 0 M196 25 v26" stroke="#26221C" stroke-width="1.6" fill="none" opacity=".5"/>
+        <polygon points="52,104 96,104 90,126 58,126" fill="#B87B45" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="64" cy="98" r="11" fill="#F0905A" stroke="#26221C" stroke-width="2"/>
+        <circle cx="84" cy="98" r="11" fill="#E07840" stroke="#26221C" stroke-width="2"/>
+        <text x="140" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">SHOOT 投 · MISS 偏 · ADJUST 調</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>Training is one small loop repeated thousands of times: <strong>guess → measure how wrong → adjust a little</strong>. That is the whole engine.</p>
+      <p class="zh">訓練就是一個小迴圈重複幾千次：<strong>猜 → 量錯多少 → 微調一點</strong>。整台引擎就是這樣而已。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Practicing free throws: shoot, watch where it misses, adjust your wrist, shoot again. Nobody makes 100 in a row on day one — the reps are the learning.</p>
+      <p class="zh">像練投籃：投出去、看偏哪邊、調一下手腕、再投。沒有人第一天就連進 100 球——重複本身就是學習。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Play guess-the-number as a “model”: the secret is 42, you start at 0, and each round you move halfway toward the answer based on “too low / too high.” Count how many rounds to get close.</p>
+      <p class="zh">玩猜數字，把自己當「模型」：答案是 42，從 0 開始，每一輪依「太低／太高」往答案移動一半。數數看幾輪能猜近。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The model never learns in one big insight. It improves by tiny corrections, repeated — exactly like your free throws.</p>
+      <p class="zh">模型不會一次就「開竅」。它靠的是一點一點的修正，重複很多次——跟你的投籃練習一模一樣。</p></div>
+    <button class="done-btn" type="button" data-done="3" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 4 -->
+  <article class="card" data-ch="4">
+    <div class="card-top"><div class="ch-num c4">4</div>
+      <h3>Loss: How Wrong? <span class="zh">損失：錯多少？</span></h3></div>
+    <div class="diagram" role="img" aria-label="A dartboard with three darts at different distances from the bullseye">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="120" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <circle cx="150" cy="74" r="56" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/>
+        <circle cx="150" cy="74" r="42" fill="#4A4E59"/>
+        <circle cx="150" cy="74" r="28" fill="#F7EFE0"/>
+        <circle cx="150" cy="74" r="14" fill="#E86A5E"/>
+        <circle cx="150" cy="74" r="5" fill="#F2C94C"/>
+        <g stroke-linecap="round">
+          <line x1="146" y1="70" x2="128" y2="52" stroke="#5FC9B0" stroke-width="5"/><polygon points="122,46 136,50 130,60" fill="#5FC9B0"/>
+          <line x1="168" y1="88" x2="188" y2="106" stroke="#F0905A" stroke-width="5"/><polygon points="194,112 180,110 186,100" fill="#F0905A"/>
+          <line x1="112" y1="96" x2="94" y2="114" stroke="#8AB8E8" stroke-width="5"/><polygon points="88,120 102,118 96,108" fill="#8AB8E8"/>
+        </g>
+        <rect x="228" y="40" width="66" height="66" rx="8" fill="#26282F" stroke="#26221C" stroke-width="2"/>
+        <text x="261" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4F1EA">LOSS</text>
+        <text x="261" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#F2C94C">↓ better</text>
+        <text x="150" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">CLOSER = LOWER LOSS 越近，分數越低</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>Loss is one number that scores how wrong the model was. <strong>Lower is better</strong> — zero would be a perfect guess, every time.</p>
+      <p class="zh">損失就是一個數字，給「模型錯多少」打分數。<strong>越低越好</strong>——零分代表每次都猜得完美。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Darts: loss is the distance from the bullseye. You don't need to see the whole game — one distance tells you how that throw went.</p>
+      <p class="zh">像飛鏢：損失就是離靶心的距離。不用看整場比賽，一個距離就知道這一鏢投得好不好。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>By hand: the answer is 10, and three guesses are 8, 12, 20. Square each miss: 4, 4, 100. Average = 36. Notice how one big miss shouts louder than two small ones.</p>
+      <p class="zh">用手算：答案是 10，三個猜測是 8、12、20。把每個誤差平方：4、4、100，平均 ＝ 36。你會發現：一次大錯，比兩次小錯喊得更大聲。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>import torch  # PyTorch
+guess = torch.tensor([8., 12., 20.])  # three guesses 三個猜測
+answer = torch.tensor([10., 10., 10.])  # the true answer 正確答案
+loss = ((guess - answer) ** 2).mean()  # MSE: mean squared error 均方誤差
+print(loss)  # tensor(36.) → the loss is 36 損失是 36</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Training is just “make the loss go down” — but a falling loss only helps if the loss measures what you actually care about.</p>
+      <p class="zh">訓練就是「讓損失下降」——但前提是：這個損失量的真的是你在乎的東西。</p></div>
+    <button class="done-btn" type="button" data-done="4" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 5 -->
+  <article class="card" data-ch="5">
+    <div class="card-top"><div class="ch-num c5">5</div>
+      <h3>Gradients &amp; Backprop <span class="zh">梯度與反向傳播</span></h3></div>
+    <div class="diagram" role="img" aria-label="A foggy hillside with a winding path going downhill and small footprints, walking down in fog">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="128" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="20,30 190,30 300,128 60,128" fill="#3A3D45"/>
+        <path d="M20 62 Q110 52 200 66 T300 96" fill="none" stroke="#5FC9B0" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+        <path d="M52 44 Q150 96 258 118" fill="none" stroke="#F2C94C" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+        <g fill="#F4F1EA" opacity=".9">
+          <ellipse cx="88" cy="58" rx="7" ry="4" transform="rotate(24 88 58)"/><ellipse cx="122" cy="76" rx="7" ry="4" transform="rotate(24 122 76)"/>
+          <ellipse cx="158" cy="92" rx="7" ry="4" transform="rotate(24 158 92)"/><ellipse cx="196" cy="106" rx="7" ry="4" transform="rotate(24 196 106)"/>
+        </g>
+        <g fill="#B9BDC6" opacity=".35"><ellipse cx="70" cy="26" rx="46" ry="10"/><ellipse cx="230" cy="20" rx="56" ry="11"/><ellipse cx="160" cy="38" rx="40" ry="8"/></g>
+        <path d="M262 108 l14 8 l-15 6 z" fill="#E86A5E"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">FEEL THE SLOPE, STEP DOWN 在霧裡感覺坡度，往下走</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>The <strong>gradient</strong> tells each knob which way to turn and how much. <strong>Backprop</strong> passes the blame backwards through the network (the chain rule) so every knob gets its share.</p>
+      <p class="zh"><strong>梯度</strong>告訴每個旋鈕：往哪轉、轉多少。<strong>反向傳播</strong>把「責任」從最後往回傳（連鎖律），讓每個旋鈕都分到自己那一份。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Walking downhill in fog: you can't see the valley, but your feet feel the slope — so you step against the gradient, a little at a time. And blame works like a telephone game in reverse: the final error whispers back, layer by layer, who caused it.</p>
+      <p class="zh">像在霧裡下山：你看不到谷底，但腳感覺得到坡度——於是照梯度的反方向，一小步一小步往下走。而「分責任」像反過來的傳話遊戲：最後的錯誤一層一層往回傳，是誰造成的。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Find the bottom of y = (x − 3)² by hand. Start at x = 0. The gradient is 2(x − 3) = −6, so step the other way: x = 0 + 0.5 × 6 = 3. You just did gradient descent on paper.</p>
+      <p class="zh">用手找 y = (x − 3)² 的谷底。從 x = 0 開始，梯度是 2(x − 3) = −6，往反方向走：x = 0 + 0.5 × 6 = 3。你剛剛在紙上完成了一次梯度下降。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The learning rate is your step size: too big and you leap over the valley; too small and you never arrive.</p>
+      <p class="zh">學習率就是你的步伐大小：太大會跳過谷底，太小永遠走不到。</p></div>
+    <button class="done-btn" type="button" data-done="5" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  </div>
+</section>
+
+<!-- ============ PART II ============ -->
+<section class="part" aria-labelledby="part2">
+  <div class="part-head"><h2 id="part2">Part II — Build &amp; Teach</h2><span class="zh">第二篇 · 蓋模型、教模型</span></div>
+  <div class="grid">
+
+  <!-- CH 6 -->
+  <article class="card" data-ch="6">
+    <div class="card-top"><div class="ch-num c6">6</div>
+      <h3>Tokenization &amp; BPE <span class="zh">斷詞：把字切成小塊</span></h3></div>
+    <div class="diagram" role="img" aria-label="Building blocks snapping together to spell a word — frequent pairs become one brick">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="52" y="62" width="52" height="30" rx="5" fill="#F0905A"/>
+          <rect x="112" y="62" width="52" height="30" rx="5" fill="#5FC9B0"/>
+          <rect x="172" y="62" width="40" height="30" rx="5" fill="#F2C94C"/>
+          <rect x="220" y="62" width="52" height="30" rx="5" fill="#8AB8E8"/>
+        </g>
+        <g fill="#FFF7EC" font-size="14" font-weight="bold" text-anchor="middle">
+          <text x="78" y="83">un</text><text x="138" y="83">happi</text><text x="192" y="83">ness</text><text x="246" y="83">!</text>
+        </g>
+        <g fill="#26221C" opacity=".5"><circle cx="66" cy="68" r="2.4"/><circle cx="90" cy="68" r="2.4"/><circle cx="126" cy="68" r="2.4"/><circle cx="150" cy="68" r="2.4"/></g>
+        <path d="M84 40 q10 -10 22 0 M214 40 q10 -10 22 0" fill="none" stroke="#E89AC4" stroke-width="3" stroke-linecap="round"/>
+        <text x="160" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#F4F1EA">“unhappiness” → 3 pieces · 切成 3 塊</text>
+        <text x="160" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">FREQUENT PAIRS MERGE 常一起出現的，就併成一塊</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>Models don't read whole words — they read small pieces called <strong>tokens</strong>. BPE builds the pieces by merging the most frequent pairs, again and again.</p>
+      <p class="zh">模型不讀整個單字，它讀的是叫 <strong>token</strong> 的小碎片。BPE 的做法就是：把最常一起出現的配對，一次一次併起來，變成新的碎片。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Spelling with Lego: single letters are tiny bricks, but pairs you use all the time — “th”, “ing”, “的” — become one ready-made brick you grab without thinking.</p>
+      <p class="zh">像樂高拼字：單個字母是小積木，但你天天用的組合——像 “th”、“ing”——會變成一塊現成的大積木，拿起來就用。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>BPE-merge your own sentence by hand: write “low lower lowest”, count which letter pair appears most, merge it everywhere, and repeat twice. You just trained a tiny tokenizer.</p>
+      <p class="zh">用手幫自己的句子做 BPE 合併：寫下 “low lower lowest”，數哪一組字母配對出現最多，把它全部併起來，重複兩次。你剛剛訓練了一個迷你斷詞器。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>word = "unhappiness"  # one long word 一個長單字
+pieces = ["un", "happi", "ness"]  # BPE-style pieces BPE 式碎片
+print(len(word), "letters →", len(pieces), "tokens")  # count them 算數量
+for p in pieces:  # show each piece 逐塊印出
+    print(p)</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The model never sees “words” the way you do. Weird spelling in = weird pieces = harder learning.</p>
+      <p class="zh">模型從來不是用你看單字的方式在看字。拼法怪，切出來的碎片就怪，學起來就更難。</p></div>
+    <button class="done-btn" type="button" data-done="6" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 7 -->
+  <article class="card" data-ch="7">
+    <div class="card-top"><div class="ch-num c7">7</div>
+      <h3>Build Your Tiny Model <span class="zh">蓋你的小模型</span></h3></div>
+    <div class="diagram" role="img" aria-label="A small wooden cabin with a foundation, frame and roof — the three parts of a tiny model">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="88,52 160,16 232,52 220,64 160,34 100,64" fill="#E86A5E" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="104" y="60" width="112" height="52" fill="#B87B45" stroke="#26221C" stroke-width="2"/>
+        <g stroke="#8A5A33" stroke-width="3"><line x1="104" y1="77" x2="216" y2="77"/><line x1="104" y1="94" x2="216" y2="94"/></g>
+        <rect x="146" y="82" width="28" height="30" rx="3" fill="#5B8CC0" stroke="#26221C" stroke-width="2"/>
+        <rect x="116" y="66" width="22" height="18" rx="3" fill="#BFE3F2" stroke="#26221C" stroke-width="2"/>
+        <rect x="182" y="66" width="22" height="18" rx="3" fill="#BFE3F2" stroke="#26221C" stroke-width="2"/>
+        <polygon points="92,112 228,112 238,124 82,124" fill="#4A4E59" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <text x="160" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">FOUNDATION 地基 · FRAME 骨架 · ROOF 屋頂</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>Your tiny model has three parts: an <strong>embedding</strong> (each token becomes a list of numbers), a <strong>transformer block</strong> (tokens look at each other), and a <strong>head</strong> that predicts the next token.</p>
+      <p class="zh">你的小模型有三個部分：<strong>embedding</strong>（每個 token 變成一串數字）、<strong>transformer block</strong>（token 互相看對方）、和一個負責預測下一個 token 的<strong>輸出層</strong>。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Building a small cabin: foundation first (embedding), then the frame (the block), then the roof that faces the weather (the prediction head). Small — but it's a real house.</p>
+      <p class="zh">像蓋一間小木屋：先地基（embedding）、再骨架（block）、最後屋頂（預測層）。小歸小，但它是一間真的房子。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Train your tiny model on your own writing — like you already did: your loss went <strong>3.3 → 2.16</strong>, and the model learned that <strong>q is followed by u</strong>. Run it once more and watch for one new thing it learned.</p>
+      <p class="zh">用你自己的文章訓練小模型——你已經做過了：損失從 <strong>3.3 → 2.16</strong>，模型還學會了 <strong>q 後面會接 u</strong>。再跑一次，看它又新學會了什麼。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>import torch, torch.nn as nn  # PyTorch basics 基礎工具
+
+class Tiny(nn.Module):  # a tiny model 一個小模型
+    def __init__(self, vocab, d=32):  # set it up 設定
+        super().__init__()
+        self.emb = nn.Embedding(vocab, d)  # token → numbers token 變數字
+        self.head = nn.Linear(d, vocab)  # predict the next token 預測下一個
+    def forward(self, x):  # run it 執行
+        return self.head(self.emb(x))  # scores for the next token 下一個 token 的分數</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>GPT is this same cabin, built a million times bigger. The shape of the idea does not change.</p>
+      <p class="zh">GPT 就是這間小木屋，放大了一百萬倍。想法的形狀，沒有變。</p></div>
+    <button class="done-btn" type="button" data-done="7" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 8 -->
+  <article class="card" data-ch="8">
+    <div class="card-top"><div class="ch-num c8">8</div>
+      <h3>SFT: Teach with Good Examples <span class="zh">監督微調：用好範例教</span></h3></div>
+    <div class="diagram" role="img" aria-label="A stack of flashcards with a question on one side and a checked answer, plus a paw print — teach, reward, repeat">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="125" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <rect x="82" y="30" width="120" height="84" rx="7" fill="#EFB93F" stroke="#26221C" stroke-width="2" transform="rotate(-5 142 72)"/>
+        <rect x="102" y="22" width="120" height="88" rx="7" fill="#F7EFE0" stroke="#26221C" stroke-width="2" transform="rotate(2 162 66)"/>
+        <g transform="rotate(2 162 66)">
+          <text x="162" y="48" text-anchor="middle" font-size="13" font-weight="bold" fill="#2E241A">Q: Say hi! 打招呼</text>
+          <rect x="118" y="58" width="88" height="8" rx="4" fill="#C9B894"/>
+          <rect x="118" y="74" width="70" height="8" rx="4" fill="#C9B894"/>
+          <path d="M188 88 l6 7 l12 -14" fill="none" stroke="#3F7A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g fill="#F0905A" stroke="#26221C" stroke-width="2">
+          <ellipse cx="256" cy="96" rx="13" ry="11"/>
+          <circle cx="238" cy="82" r="6"/><circle cx="252" cy="76" r="6"/><circle cx="266" cy="78" r="6"/><circle cx="276" cy="86" r="6"/>
+        </g>
+        <text x="256" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">SHAKE! 握手</text>
+        <text x="130" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">SHOW · REWARD · REPEAT 示範・獎勵・重複</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>SFT</strong> (supervised fine-tuning) means: show the model many good question → answer pairs, and train on those. Your SFT moved good-example loss from <strong>2.29 → 1.74</strong>.</p>
+      <p class="zh"><strong>SFT</strong>（監督微調）就是：給模型看很多組好的「問題 → 回答」，拿這些來訓練。你的 SFT 把好範例的損失從 <strong>2.29 → 1.74</strong> 拉了下來。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Flashcards — and teaching a dog to shake hands. You don't lecture the dog about paws. You show the move, reward it the moment it happens, and repeat.</p>
+      <p class="zh">像閃卡——也像教小狗握手。你不會跟狗講解爪子的理論，你示範動作、它做對就立刻獎勵，然後重複。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Write 5 good Q&amp;A pairs for your tiny model, in your own voice: short, kind, clear. This is the style it will copy.</p>
+      <p class="zh">幫你的小模型寫 5 組好的問答，用你自己的口吻：短、親切、清楚。它會照著這個風格學。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The model copies the style of your examples — not your intentions. Choose examples you'd be proud to be copied by.</p>
+      <p class="zh">模型複製的是你範例的風格，不是你的本意。選範例時，選你被複製了也會驕傲的那種。</p></div>
+    <button class="done-btn" type="button" data-done="8" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 9 -->
+  <article class="card" data-ch="9">
+    <div class="card-top"><div class="ch-num c9">9</div>
+      <h3>LoRA: Small Adapter, Big Brain <span class="zh">LoRA：小外掛，大腦不動</span></h3></div>
+    <div class="diagram" role="img" aria-label="A thick textbook covered with small colorful sticky notes — the book stays frozen, the notes do the learning">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="125" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="86,38 214,28 234,44 106,56" fill="#5B8CC0"/>
+        <rect x="86" y="38" width="128" height="76" fill="#3F6899" stroke="#26221C" stroke-width="2"/>
+        <rect x="86" y="38" width="14" height="76" fill="#2E4E73"/>
+        <text x="158" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFF7EC">BIG MODEL</text>
+        <text x="158" y="90" text-anchor="middle" font-size="11" fill="#D7E6F5">大腦 · frozen 凍結</text>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="196" y="18" width="34" height="34" rx="3" fill="#F2C94C" transform="rotate(8 213 35)"/>
+          <rect x="226" y="52" width="34" height="34" rx="3" fill="#F0905A" transform="rotate(-6 243 69)"/>
+          <rect x="204" y="90" width="34" height="34" rx="3" fill="#5FC9B0" transform="rotate(5 221 107)"/>
+          <rect x="58" y="66" width="32" height="32" rx="3" fill="#E89AC4" transform="rotate(-8 74 82)"/>
+        </g>
+        <g stroke="#26221C" stroke-width="1.6" opacity=".55"><line x1="204" y1="30" x2="222" y2="30"/><line x1="204" y1="38" x2="218" y2="38"/><line x1="234" y1="64" x2="252" y2="64"/><line x1="212" y1="102" x2="230" y2="102"/></g>
+        <text x="150" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">STICKY NOTES 便利貼 = LoRA</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>LoRA</strong> freezes the big model and trains only a tiny add-on — a few small matrices. New skill, untouched brain. It's the next step you already chose for your tiny model.</p>
+      <p class="zh"><strong>LoRA</strong> 把大模型凍結，只訓練一個小小的外掛——幾個小矩陣。新技能學到了，大腦完全沒動。這就是你已經選好的下一步。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Sticky notes on a textbook. You don't rewrite the textbook to study for one exam — you add your notes on top, and you can peel them off anytime.</p>
+      <p class="zh">像教科書上的便利貼。為了準備一場考試，你不用重寫整本教科書——把你的筆記貼上去就好，而且隨時可以撕下來。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Add a LoRA adapter to your tiny model: freeze every original weight, train only the adapter, and compare the loss with full training.</p>
+      <p class="zh">幫你的小模型加上 LoRA 外掛：把原本的權重全部凍結，只訓練外掛，再跟完整訓練的損失比一比。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Small adapter, big brain: cheap to train, easy to swap, safe to throw away and redo.</p>
+      <p class="zh">小外掛、大腦不動：訓練便宜、換起來容易，寫壞了丟掉重來也不心痛。</p></div>
+    <button class="done-btn" type="button" data-done="9" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 10 -->
+  <article class="card" data-ch="10">
+    <div class="card-top"><div class="ch-num c10">10</div>
+      <h3>Evals: The Report Card <span class="zh">評估：成績單</span></h3></div>
+    <div class="diagram" role="img" aria-label="A report card with rows of stars and one short row marked low, next to a small bar chart">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <rect x="66" y="16" width="150" height="112" rx="7" fill="#F7EFE0" stroke="#26221C" stroke-width="2" transform="rotate(-2 141 72)"/>
+        <g transform="rotate(-2 141 72)">
+          <rect x="80" y="28" width="90" height="14" rx="4" fill="#E86A5E"/>
+          <text x="125" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF7EC">SCORECARD 成績單</text>
+          <g fill="#F2C94C" stroke="#26221C" stroke-width="1.2">
+            <path d="M84 56 l3.5 7 l7.5 1 l-5.5 5.2 l1.4 7.5 l-6.9 -3.7 l-6.9 3.7 l1.4 -7.5 l-5.5 -5.2 l7.5 -1z"/>
+            <path d="M110 56 l3.5 7 l7.5 1 l-5.5 5.2 l1.4 7.5 l-6.9 -3.7 l-6.9 3.7 l1.4 -7.5 l-5.5 -5.2 l7.5 -1z"/>
+            <path d="M136 56 l3.5 7 l7.5 1 l-5.5 5.2 l1.4 7.5 l-6.9 -3.7 l-6.9 3.7 l1.4 -7.5 l-5.5 -5.2 l7.5 -1z"/>
+          </g>
+          <rect x="82" y="86" width="70" height="9" rx="4.5" fill="#9AD17A"/>
+          <rect x="82" y="102" width="38" height="9" rx="4.5" fill="#E86A5E"/>
+          <text x="168" y="110" font-size="10" font-weight="bold" fill="#B85A28">0.35 &lt; 0.5 ✗</text>
+        </g>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="238" y="86" width="16" height="34" fill="#5FC9B0"/>
+          <rect x="260" y="66" width="16" height="54" fill="#F2C94C"/>
+          <rect x="282" y="44" width="16" height="76" fill="#F0905A"/>
+        </g>
+        <line x1="230" y1="120" x2="306" y2="120" stroke="#26221C" stroke-width="2"/>
+        <text x="160" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">9 GOOD · 1 SHORT ROW 九行好，一行太短</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>An <strong>eval</strong> is a test you design yourself: fixed questions, a clear scoring rule, and a bar to pass. Your behavior scorecard had 10 rows — 9 good, and one short row at <strong>P = 0.35</strong> against a <strong>0.5</strong> bar.</p>
+      <p class="zh"><strong>評估</strong>就是你自己設計的考試：固定的題目、清楚的計分規則、一條及格線。你的行為成績單有 10 行——9 行好，1 行太短，只有 <strong>P = 0.35</strong>，及格線是 <strong>0.5</strong>。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Writing the exam yourself. A good teacher doesn't ask random questions — she tests exactly the thing she cares whether students learned.</p>
+      <p class="zh">像自己出考卷。好老師不會隨便出題——她考的正是她在乎學生到底學會了沒的東西。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Write one eval row for your tiny model: a prompt, what a good answer must contain, and the bar it has to pass.</p>
+      <p class="zh">幫你的小模型寫一行評估：一題 prompt、好答案必須包含什麼、及格線設在哪裡。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>tests = [("hello friend", "hello friend"), ("1 2 3", "1 2")]  # (expected, model said)（期望，模型回答）
+def score(want, got):  # score 0 to 1 打 0 到 1 分
+    return 1.0 if want in got else 0.0  # simple rule 簡單規則
+total = sum(score(w, g) for w, g in tests)  # add up the scores 加總分數
+print("average:", total / len(tests))  # print the average 印出平均</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>A model can ace the wrong test. Design tests that capture “good” as you actually mean it.</p>
+      <p class="zh">模型可以在錯的考試裡拿滿分。設計測驗時，要測出你真正意思的那個「好」。</p></div>
+    <button class="done-btn" type="button" data-done="10" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  </div>
+</section>
+
+<!-- ============ PART III ============ -->
+<section class="part" aria-labelledby="part3">
+  <div class="part-head"><h2 id="part3">Part III — Judgment</h2><span class="zh">第三篇 · 判斷力</span></div>
+  <div class="grid">
+
+  <!-- CH 11 -->
+  <article class="card" data-ch="11">
+    <div class="card-top"><div class="ch-num c11">11</div>
+      <h3>Data Quality: Garbage In, Garbage Out <span class="zh">資料品質：垃圾進，垃圾出</span></h3></div>
+    <div class="diagram" role="img" aria-label="A cooking pot next to a crate of vegetables where some have gone bad — bad ingredients make a bad dish">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="52,84 148,84 158,98 62,98" fill="#8A5A33"/>
+        <polygon points="52,84 148,84 140,122 60,122" fill="#B87B45" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="80" cy="72" r="13" fill="#E86A5E" stroke="#26221C" stroke-width="2"/>
+        <circle cx="106" cy="66" r="12" fill="#F0905A" stroke="#26221C" stroke-width="2"/>
+        <path d="M128 58 q10 -8 16 2 q-4 10 -16 6z" fill="#7BAE4F" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="98" cy="80" r="4" fill="#4A4E59"/><circle cx="118" cy="76" r="3" fill="#4A4E59"/>
+        <path d="M196 96 a30 22 0 0 1 60 0 z" fill="#4A4E59" stroke="#26221C" stroke-width="2"/>
+        <rect x="188" y="94" width="76" height="8" rx="4" fill="#33363E" stroke="#26221C" stroke-width="2"/>
+        <path d="M206 74 q4 -10 0 -18 M226 74 q4 -10 0 -18 M246 74 q4 -10 0 -18" fill="none" stroke="#B9BDC6" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <text x="160" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">BAD INGREDIENTS, BAD SOUP 壞食材，煮不出好湯</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>There are <strong>six kinds of bad data</strong>: wrong labels, garbage &amp; duplicates, biased data, contradictions, train/use mismatch, and toxic content. Any one of them quietly teaches the model the wrong thing.</p>
+      <p class="zh">壞數據有<strong>六種</strong>：標錯的答案、垃圾跟重複、偏頗、前後矛盾、跟實際使用不符、有毒內容。任何一種，都會悄悄把模型教壞。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Bad ingredients make a bad dish. No chef, however skilled, can save a soup made from rotten vegetables — and the model is the chef who never complains.</p>
+      <p class="zh">壞食材煮不出好菜。再厲害的廚師，也救不了一鍋用爛菜煮的湯——而模型是那個從不抱怨的廚師。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Hunt the bad rows in a messy list: find the duplicate, the contradiction (same thing labeled two ways), and the typo repeated a hundred times.</p>
+      <p class="zh">在一份亂七八糟的清單裡抓壞行：找出重複的那行、前後矛盾的那行（同樣的東西標了兩種答案）、還有重複一百次的錯字。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Before you blame the model, check the data. Most “model problems” are data problems wearing a disguise.</p>
+      <p class="zh">怪模型之前，先檢查資料。大部分「模型的問題」，其實是偽裝起來的資料問題。</p></div>
+    <button class="done-btn" type="button" data-done="11" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 12 -->
+  <article class="card" data-ch="12">
+    <div class="card-top"><div class="ch-num c12">12</div>
+      <h3>Ship It <span class="zh">把模型秀出來</span></h3></div>
+    <div class="diagram" role="img" aria-label="A bake sale table with cakes under a striped awning and a small price sign — baked goods out for people to taste">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="84,30 236,30 252,52 68,52" fill="#E86A5E" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100 30 l8 22 M132 30 l5 22 M164 30 l2 22 M196 30 l0 22 M226 30 l4 22" stroke="#F7EFE0" stroke-width="8"/>
+        <line x1="96" y1="52" x2="92" y2="86" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <line x1="224" y1="52" x2="228" y2="86" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="70,88 250,88 262,102 82,102" fill="#8A5A33"/>
+        <polygon points="70,88 250,88 250,100 70,100" fill="#B87B45" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="104" y="66" width="44" height="22" rx="5" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <rect x="104" y="60" width="44" height="10" rx="5" fill="#E89AC4" stroke="#26221C" stroke-width="2"/>
+        <circle cx="126" cy="54" r="5" fill="#E86A5E" stroke="#26221C" stroke-width="2"/>
+        <path d="M172 84 a18 14 0 0 1 36 0 z" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/>
+        <path d="M178 76 q12 -8 24 0" fill="none" stroke="#5FC9B0" stroke-width="4" stroke-linecap="round"/>
+        <rect x="222" y="58" width="34" height="24" rx="4" fill="#F7EFE0" stroke="#26221C" stroke-width="2" transform="rotate(6 239 70)"/>
+        <text x="239" y="75" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85A28" transform="rotate(6 239 70)">TRY!</text>
+        <text x="160" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">BAKE SALE 烘焙義賣 · LET PEOPLE TASTE 讓大家試吃</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>A model isn't finished when it trains — it's finished when someone else can <strong>run it</strong>. Generate text, pick the best lines, and put it in your portfolio.</p>
+      <p class="zh">模型不是訓練完就完成了——是別人能<strong>跑它</strong>的時候才完成。生成文字、挑出最好的幾行、放進你的作品集。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>A bake sale: baking the cake is only half the job. You set up the table, slice it, and let real people taste it — their faces tell you the truth.</p>
+      <p class="zh">像烘焙義賣：把蛋糕烤好只是一半。你要擺好攤、切好片，讓真的人試吃——他們的表情會告訴你真相。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Generate 10 lines from your tiny model and share the funniest one. Yes, the weird ones count — they're proof it's really yours.</p>
+      <p class="zh">用你的小模型生成 10 行文字，分享最好笑的那一行。對，怪怪的也算——那正是它真的是你做的證明。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Shipping teaches what training can't: what real people actually think is good.</p>
+      <p class="zh">上架會教你訓練教不了的事：真實的人到底覺得什麼叫「好」。</p></div>
+    <button class="done-btn" type="button" data-done="12" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 13 -->
+  <article class="card" data-ch="13">
+    <div class="card-top"><div class="ch-num c13">13</div>
+      <h3>Good Data vs Bad Data <span class="zh">好數據 vs 壞數據</span></h3></div>
+    <div class="diagram" role="img" aria-label="Two baskets side by side: one with fresh bright vegetables and a check mark, one with dull rotten vegetables and an X">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="132" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="36,84 124,84 134,98 46,98" fill="#8A5A33"/>
+        <polygon points="36,84 124,84 116,122 44,122" fill="#B87B45" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="62" cy="72" r="13" fill="#E86A5E" stroke="#26221C" stroke-width="2"/>
+        <circle cx="88" cy="66" r="12" fill="#F0905A" stroke="#26221C" stroke-width="2"/>
+        <path d="M104 56 q12 -10 20 0 q-4 12 -20 8z" fill="#9AD17A" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="80" cy="46" r="13" fill="#9AD17A" stroke="#26221C" stroke-width="2"/>
+        <path d="M72 46 l6 6 l11 -12" fill="none" stroke="#FFF7EC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="80" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#9AD17A">GOOD 好數據 ✓</text>
+        <polygon points="196,84 284,84 294,98 206,98" fill="#5A4632"/>
+        <polygon points="196,84 284,84 276,122 204,122" fill="#7A6248" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="222" cy="72" r="13" fill="#8A7A5E" stroke="#26221C" stroke-width="2"/>
+        <circle cx="248" cy="66" r="12" fill="#6E6250" stroke="#26221C" stroke-width="2"/>
+        <circle cx="230" cy="80" r="4" fill="#33363E"/><circle cx="256" cy="76" r="3" fill="#33363E"/>
+        <circle cx="240" cy="46" r="13" fill="#E86A5E" stroke="#26221C" stroke-width="2"/>
+        <path d="M232 38 l16 16 M248 38 l-16 16" stroke="#FFF7EC" stroke-width="4" stroke-linecap="round"/>
+        <text x="240" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#E86A5E">BAD 壞數據 ✗</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>Good data</strong> is correctly labeled, clean (no garbage or duplicates), diverse (covers day <em>and</em> night), consistent (the same thing always gets the same label), matched to real use, and safe. <strong>Bad data</strong> fails any one of these — and the model learns it anyway.</p>
+      <p class="zh"><strong>好數據</strong>：標籤正確、乾淨（沒有垃圾跟重複）、多元（白天<em>跟</em>晚上都有）、一致（同樣的東西永遠同一個標籤）、跟實際使用相符、安全。<strong>壞數據</strong>只要缺一樣就是壞的——而模型照樣會學。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Two baskets in the same kitchen. One is fresh; the other has rotten vegetables at the bottom. The six classic bad kinds: a cat labeled “dog”; the same sentence copied 500 times; every wolf photo taken on snow, so the model learns “snow = wolf”; the same thing labeled A, then B; training on legal documents, then failing on casual speech; and toxic content — hate and slurs aimed at who someone <em>is</em>, which the model will learn to say back.</p>
+      <p class="zh">同一個廚房裡的兩個菜籃。一個新鮮；另一個底下藏著爛菜。六種經典壞數據：貓的照片標成「狗」；同一句話複製 500 次；狼的照片全在雪地裡，模型學到的是「雪 ＝ 狼」；同樣的東西一下標 A、一下標 B；用法律文件訓練，上場遇到口語就聽不懂；還有有毒內容——針對一個人「是誰」的仇恨與歧視，模型學起來之後會原封不動說回去。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Take 10 lines of messy data and decide <strong>keep or throw</strong> for each one, with a one-word reason. Watch for your own tiny model: if data.txt spells “the” as “teh” often enough, your model will believe “teh” is a real English word.</p>
+      <p class="zh">拿 10 行亂七八糟的資料，一行一行決定<strong>留還是丟</strong>，並寫一個詞的理由。也想想你的小模型：如果 data.txt 裡 “the” 常常打成 “teh”，你的模型就會相信 “teh” 是真的英文單字。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The model is obedient: it learns whatever you feed it and never questions it. The loss still goes down, training still looks fine — but it learned the wrong thing. Checking the data is <em>your</em> job; the model won't do it for you.</p>
+      <p class="zh">模型很聽話：你餵什麼它學什麼，從不懷疑。損失照樣下降、訓練看起來一切正常——但它學錯了。檢查資料是<em>你</em>的工作，模型不會幫你檢查。</p></div>
+    <button class="done-btn" type="button" data-done="13" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 14 -->
+  <article class="card" data-ch="14">
+    <div class="card-top"><div class="ch-num c14">14</div>
+      <h3>Gradient, Backprop &amp; Attention <span class="zh">梯度、反向傳播、注意力</span></h3></div>
+    <div class="diagram" role="img" aria-label="A library shelf with a magnifying glass over the books — Query searching Keys — with a small foggy hillside behind">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <path d="M14 44 Q60 20 110 34 L110 52 Q60 40 14 58z" fill="#3A3D45"/>
+        <g fill="#B9BDC6" opacity=".3"><ellipse cx="46" cy="30" rx="26" ry="7"/><ellipse cx="88" cy="24" rx="20" ry="6"/></g>
+        <rect x="140" y="22" width="150" height="98" rx="6" fill="#8A5A33" stroke="#26221C" stroke-width="2"/>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="152" y="34" width="16" height="34" fill="#3FA08C"/><rect x="170" y="32" width="14" height="36" fill="#E07840"/>
+          <rect x="186" y="35" width="15" height="33" fill="#F2C94C"/><rect x="203" y="33" width="14" height="35" fill="#5B8CC0"/>
+          <rect x="219" y="34" width="16" height="34" fill="#E89AC4"/><rect x="237" y="32" width="14" height="36" fill="#9AD17A"/>
+          <rect x="152" y="78" width="15" height="32" fill="#E86A5E"/><rect x="169" y="80" width="16" height="30" fill="#5FC9B0"/>
+          <rect x="187" y="78" width="14" height="32" fill="#F0905A"/><rect x="203" y="80" width="15" height="30" fill="#8AB8E8"/>
+        </g>
+        <rect x="140" y="70" width="150" height="8" fill="#B87B45"/>
+        <circle cx="96" cy="86" r="26" fill="#BFE3F2" opacity=".45" stroke="#F2C94C" stroke-width="5"/>
+        <line x1="114" y1="104" x2="140" y2="128" stroke="#F2C94C" stroke-width="8" stroke-linecap="round"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">QUERY 問題 · KEY 書名 · VALUE 內容</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>You have the math for this trio. <strong>Gradient</strong> = the derivative with many variables: which direction the function rises fastest, and how steep. <strong>Backprop</strong> = the chain rule run backwards. <strong>Attention</strong> = each word deciding which other words to listen to, and how much.</p>
+      <p class="zh">這三樣的數學你都有了。<strong>梯度</strong>就是多變數版的微分：往哪個方向上升最快、陡多少。<strong>反向傳播</strong>就是把連鎖律從後面往回算。<strong>注意力</strong>就是每個詞決定：我要聽其他哪些詞的話、聽多少。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p><strong>Gradient:</strong> standing on a foggy hillside, the slope you feel under your feet is the gradient — and the “mountain” is the loss, so walking against the gradient is walking downhill: gradient descent. <strong>Backprop:</strong> a broken product on an assembly line — you trace back: packaging fine, assembly a bit off, raw materials worst; each station gets its share of blame and adjusts in proportion. <strong>Attention:</strong> searching a library — your Query is your question, each book's Key is its title, and you read the best-matching books most carefully; the content you take home is their Values.</p>
+      <p class="zh"><strong>梯度：</strong>站在霧裡的山坡上，你腳下感覺到的坡度就是梯度——而那座「山」就是 loss，所以照梯度的反方向走就是下山：梯度下降。<strong>反向傳播：</strong>生產線做出壞掉的成品，你從成品往回查：包裝沒問題、組裝有點歪、原料最糟；每一站分到自己的責任比例，各自調整。<strong>注意力：</strong>在圖書館找書——Query 是你的問題，Key 是每本書的書名，越相關的你讀得越仔細，最後帶走的內容就是它們的 Value。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Take the sentence: “The animal didn't cross the street because <em>it</em> was too tired.” In 3 sentences, work out which word “it” points to (the animal — not the street). Then match by hand: write the Query (“what was tired?”), list the Keys (animal, street), and pick the winner.</p>
+      <p class="zh">看這句：“The animal didn't cross the street because <em>it</em> was too tired.” 用 3 句話想清楚 “it” 指的是誰（是 animal，不是 street）。然後用手配對：寫下 Query（「什麼累了？」），列出 Key（animal、street），選出贏家。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>import torch  # PyTorch
+q = torch.tensor([1., 0.])  # Query: what I'm looking for 我在找什麼
+keys = torch.tensor([[1., 0.], [0., 1.]])  # Keys: what each word is 每個詞是什麼
+vals = torch.tensor([[10., 0.], [0., 10.]])  # Values: the content 內容本身
+scores = keys @ q  # match Query against Keys 把 Query 跟每個 Key 配對
+w = torch.softmax(scores, dim=0)  # scores → weights 分數變權重
+print(w @ vals)  # the weighted mix of Values 加權混合的結果</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Attention's math is just matrix multiplication + softmax — exactly the linear algebra and probability you already studied, working together.</p>
+      <p class="zh">注意力的數學就只是矩陣乘法 ＋ softmax——正是你已經學過的線性代數跟機率，兩個一起上工。</p></div>
+    <button class="done-btn" type="button" data-done="14" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 15 -->
+  <article class="card" data-ch="15">
+    <div class="card-top"><div class="ch-num c15">15</div>
+      <h3>Taste &amp; Judgment <span class="zh">品味與判斷力</span></h3></div>
+    <div class="diagram" role="img" aria-label="A chef tasting soup from a pot with a spoon, choosing between fresh ingredients on the counter">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="132" rx="128" ry="12" fill="#F5EAD8" opacity=".13"/>
+        <path d="M118 92 a42 30 0 0 1 84 0 z" fill="#4A4E59" stroke="#26221C" stroke-width="2"/>
+        <rect x="108" y="90" width="104" height="9" rx="4.5" fill="#33363E" stroke="#26221C" stroke-width="2"/>
+        <path d="M136 66 q4 -10 0 -18 M160 66 q4 -10 0 -18 M184 66 q4 -10 0 -18" fill="none" stroke="#B9BDC6" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <path d="M196 62 L238 34" stroke="#C9CDD4" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="202" cy="60" rx="10" ry="6" fill="#C9CDD4" stroke="#26221C" stroke-width="2" transform="rotate(-32 202 60)"/>
+        <circle cx="252" cy="26" r="10" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <path d="M246 22 q6 -6 12 0 M252 34 v4" stroke="#26221C" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="66" cy="102" r="12" fill="#E86A5E" stroke="#26221C" stroke-width="2"/>
+        <path d="M88 92 q12 -10 20 -2 q-5 11 -20 8z" fill="#9AD17A" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="238" cy="106" r="11" fill="#F0905A" stroke="#26221C" stroke-width="2"/>
+        <path d="M258 98 q10 -8 16 0 q-4 10 -16 6z" fill="#7BAE4F" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">TASTE · ASK WHY 嚐一口，想為什麼</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>Technique can be taught, but <strong>taste and judgment</strong> are the actually valuable thing — and they can't be lectured into you. They're trained. There are four: <strong>(1) data judgment</strong> — what to keep, what to throw (quality beats quantity 100×); <strong>(2) evaluation judgment</strong> — a model can ace benchmarks and still be bad, so design tests that capture real “good”; <strong>(3) knowing which decisions matter</strong> — of a thousand training choices, only a few are critical; <strong>(4) diagnosing failure</strong> — was it the data, the architecture, or the test itself?</p>
+      <p class="zh">技術可以教，但<strong>品味與判斷力</strong>才是真正值錢的東西——而且它沒辦法用講的教會你，它是練出來的。它有四種：<strong>（1）資料的判斷力</strong>——什麼該留、什麼該丟（品質比數量重要一百倍）；<strong>（2）評估的判斷力</strong>——模型可以在考試拿高分、實際上卻很爛，所以要設計真正測得出「好」的測試，別被分數騙了；<strong>（3）知道哪些決定重要</strong>——訓練有一千個選擇，大部分沒差，只有幾個關鍵；<strong>（4）診斷失敗</strong>——出錯時，是資料的問題、架構的問題，還是測試本身的問題？</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>A chef's palate. Nobody becomes a great taster by reading about soup — you taste a thousand soups, and you always ask <em>why</em> this one works. The training plan is the same: build many small, complete models end to end; study failures instead of just re-running them; design your own tests; watch how the best people decide (Karpathy's videos show his thinking, not just his results); and get your hands on messy data.</p>
+      <p class="zh">像廚師的味覺。沒有人是靠「讀」湯變成美食家的——你要嚐過一千鍋湯，而且每一鍋都問<em>為什麼</em>這鍋好喝。訓練方法也一樣：做很多個小的、完整的模型，每個都從頭跑到尾；模型做壞時不要只重跑，去搞清楚為什麼；自己設計測試；看厲害的人怎麼做決定（Karpathy 的影片好，就好在他把思考過程講出來，不只給結果）；還有，親手去碰髒資料。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Pick one failure from your tiny model — a weird line it generated, a row that scored low — and write down why you think it happened: data, model, or test? One honest paragraph. That's one rep.</p>
+      <p class="zh">從你的小模型挑一個失敗——它生成的一行怪文字、或成績單上分數很低的那一行——寫下你覺得它為什麼會失敗：資料、模型，還是測試？誠實寫一段，就是一次練習。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Taste = many cycles of “build → look at the result → ask why.” And you're already walking this road: training your tiny model, reading the loss, asking why one row underperformed — that <em>is</em> training judgment.</p>
+      <p class="zh">品味 ＝ 很多次「動手做 → 看結果 → 想為什麼」的循環。而且這條路你已經在走了：你訓練 tiny model、看 loss、想為什麼某一行表現不好——那就是在練判斷力。</p></div>
+    <button class="done-btn" type="button" data-done="15" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  </div>
+</section>
+
+<!-- ============ PART IV ============ -->
+<section class="part" aria-labelledby="part4">
+  <div class="part-head"><h2 id="part4">Part IV — The Full Pipeline</h2><span class="zh">第四篇 · 完整流程</span></div>
+  <div class="grid">
+
+  <!-- CH 16 -->
+  <article class="card" data-ch="16">
+    <div class="card-top"><div class="ch-num c16">16</div>
+      <h3>Pre-training <span class="zh">預訓練</span></h3></div>
+    <div class="diagram" role="img" aria-label="A big library with tall bookshelves and a small model reading stacks of books">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <rect x="36" y="18" width="86" height="100" rx="5" fill="#8A5A33" stroke="#26221C" stroke-width="2"/>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="46" y="28" width="12" height="30" fill="#3FA08C"/><rect x="60" y="26" width="11" height="32" fill="#E07840"/>
+          <rect x="73" y="29" width="12" height="29" fill="#F2C94C"/><rect x="87" y="27" width="11" height="31" fill="#5B8CC0"/>
+          <rect x="46" y="66" width="11" height="30" fill="#E89AC4"/><rect x="59" y="68" width="12" height="28" fill="#9AD17A"/>
+          <rect x="73" y="66" width="11" height="30" fill="#E86A5E"/><rect x="86" y="68" width="12" height="28" fill="#5FC9B0"/>
+        </g>
+        <rect x="36" y="60" width="86" height="6" fill="#B87B45"/>
+        <rect x="198" y="18" width="86" height="100" rx="5" fill="#8A5A33" stroke="#26221C" stroke-width="2"/>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="208" y="28" width="12" height="30" fill="#F0905A"/><rect x="222" y="26" width="11" height="32" fill="#8AB8E8"/>
+          <rect x="235" y="29" width="12" height="29" fill="#E86A5E"/><rect x="249" y="27" width="11" height="31" fill="#F2C94C"/>
+          <rect x="208" y="66" width="11" height="30" fill="#5B8CC0"/><rect x="221" y="68" width="12" height="28" fill="#E89AC4"/>
+          <rect x="235" y="66" width="11" height="30" fill="#3FA08C"/><rect x="248" y="68" width="12" height="28" fill="#F0905A"/>
+        </g>
+        <rect x="198" y="60" width="86" height="6" fill="#B87B45"/>
+        <rect x="140" y="52" width="40" height="34" rx="7" fill="#26282F" stroke="#26221C" stroke-width="2"/>
+        <circle cx="152" cy="66" r="4" fill="#5FC9B0"/><circle cx="168" cy="66" r="4" fill="#5FC9B0"/>
+        <path d="M150 78 q10 6 20 0" fill="none" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round"/>
+        <line x1="146" y1="54" x2="140" y2="40" stroke="#26221C" stroke-width="2"/><circle cx="139" cy="38" r="3" fill="#F2C94C"/>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="128" y="98" width="30" height="9" fill="#5B8CC0"/><rect x="131" y="89" width="30" height="9" fill="#E86A5E"/>
+          <rect x="162" y="98" width="30" height="9" fill="#F2C94C"/><rect x="165" y="89" width="30" height="9" fill="#3FA08C"/>
+        </g>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">READ EVERYTHING 先把整座圖書館讀完</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>Pre-training</strong> is the first big stage: the model reads a huge pile of text — books, web pages, code — and learns by predicting the next token, billions of times. This is where it learns language itself: grammar, facts, patterns. It's also the most expensive stage: big data plus big GPUs. Your tiny model was pretrained on your own writing.</p>
+      <p class="zh"><strong>預訓練</strong>是第一個大階段：模型讀一大堆文字——書、網頁、程式碼——靠預測下一個 token 來學習，重複幾十億次。它就是在這裡學會語言本身：文法、事實、模式。這也是最貴的階段：大資料加大 GPU。你的小模型，就是用你自己的文章預訓練出來的。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Years of school: reading everything in the library before choosing a job. No specialty yet — just broad knowledge of how the world and its words fit together.</p>
+      <p class="zh">像上學讀書：花好幾年把圖書館裡的書都讀過一遍，還沒選職業。還沒有專長——只有對世界和文字怎麼拼在一起的廣泛認識。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Pretrain your tiny model on a <strong>bigger</strong> text file — more of your writing, or a longer article — and watch the loss drop further than your first run's <strong>3.3 → 2.16</strong>.</p>
+      <p class="zh">用一個<strong>更大</strong>的文字檔預訓練你的小模型——更多你自己的文章，或一篇更長的文章——看損失能不能比第一次的 <strong>3.3 → 2.16</strong> 降得更低。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>for step, (x, y) in enumerate(loader):  # each batch 一批一批來
+    logits = model(x)  # predict the next token 預測下一個 token
+    loss = loss_fn(logits, y)  # how wrong? 錯多少？
+    opt.zero_grad()  # clear old gradients 清掉舊梯度
+    loss.backward()  # blame each weight 分責任
+    opt.step()  # adjust a little 微調一步
+    if step % 100 == 0:  # every 100 steps 每 100 步
+        print(step, loss.item())  # watch the loss 看損失下降</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Pre-training teaches <em>knowledge</em>. It doesn't teach manners, helpfulness, or how to follow instructions — that comes later, in post-training.</p>
+      <p class="zh">預訓練教的是<em>知識</em>。它不教禮貌、不教怎麼幫忙、也不教聽指令——那些是後面的事，叫後訓練。</p></div>
+    <button class="done-btn" type="button" data-done="16" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 17 -->
+  <article class="card" data-ch="17">
+    <div class="card-top"><div class="ch-num c17">17</div>
+      <h3>Fine-tuning <span class="zh">微調</span></h3></div>
+    <div class="diagram" role="img" aria-label="A small car next to a big truck, with a steering wheel being adjusted — you already drive, now learn the truck">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <line x1="24" y1="118" x2="296" y2="118" stroke="#33363E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M34 104 q2 -16 20 -18 l10 -12 q3 -4 9 -4 l26 0 q6 0 9 4 l8 12 q16 2 18 18 z" fill="#5FC9B0" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="66" y="76" width="16" height="12" rx="2" fill="#BFE3F2" stroke="#26221C" stroke-width="2"/>
+        <rect x="86" y="76" width="14" height="12" rx="2" fill="#BFE3F2" stroke="#26221C" stroke-width="2"/>
+        <circle cx="56" cy="106" r="10" fill="#26282F" stroke="#26221C" stroke-width="2"/><circle cx="56" cy="106" r="4" fill="#C9CDD4"/>
+        <circle cx="112" cy="106" r="10" fill="#26282F" stroke="#26221C" stroke-width="2"/><circle cx="112" cy="106" r="4" fill="#C9CDD4"/>
+        <rect x="176" y="52" width="66" height="52" rx="4" fill="#F0905A" stroke="#26221C" stroke-width="2"/>
+        <path d="M242 72 l22 12 q6 3 6 10 l0 10 -28 0 z" fill="#E07840" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="248" y="76" width="14" height="12" rx="2" fill="#BFE3F2" stroke="#26221C" stroke-width="2"/>
+        <g stroke="#8A5A33" stroke-width="3"><line x1="190" y1="66" x2="228" y2="66"/><line x1="190" y1="80" x2="228" y2="80"/></g>
+        <circle cx="196" cy="106" r="11" fill="#26282F" stroke="#26221C" stroke-width="2"/><circle cx="196" cy="106" r="4" fill="#C9CDD4"/>
+        <circle cx="252" cy="106" r="11" fill="#26282F" stroke="#26221C" stroke-width="2"/><circle cx="252" cy="106" r="4" fill="#C9CDD4"/>
+        <circle cx="150" cy="34" r="15" fill="none" stroke="#F2C94C" stroke-width="4"/>
+        <circle cx="150" cy="34" r="4" fill="#F2C94C"/>
+        <path d="M150 34 L138 26 M150 34 L163 27 M150 34 L150 47" stroke="#F2C94C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M128 20 q-6 8 0 14 M172 20 q6 8 0 14" fill="none" stroke="#8AB8E8" stroke-width="3" stroke-linecap="round"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">SAME DRIVER, NEW VEHICLE 同一個駕駛，換一台車</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>Fine-tuning</strong> means taking a pretrained model and teaching it <strong>one specific job</strong> with a small, focused dataset. The base model already knows language; fine-tuning points it at the task. SFT (Ch 8) and LoRA (Ch 9) are both kinds of fine-tuning.</p>
+      <p class="zh"><strong>微調</strong>就是拿一個預訓練好的模型，用一份小而專注的資料，教它<strong>一件專門的工作</strong>。基礎模型已經懂語言了，微調只是把它的方向對準任務。SFT（第 8 章）跟 LoRA（第 9 章）都是微調的一種。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>You already know how to drive a car — now you learn the truck. You don't start over from zero; you adjust what you already know. It's also like an internship after school: the knowledge is there, now it becomes a job skill.</p>
+      <p class="zh">像你已經會開車，現在學開卡車——不用從零開始，只要調整你已經會的東西。也像畢業後的實習：知識已經有了，現在把它變成工作的本事。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Fine-tune your tiny model on <strong>one style only</strong> — your diary entries — then generate text and compare its writing before vs after. Same model, new voice.</p>
+      <p class="zh">只用<strong>一種風格</strong>微調你的小模型——你的日記——然後生成文字，比較微調前後的寫法。同一個模型，新的聲音。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Pre-training is broad and expensive; fine-tuning is narrow and cheap. Most real-world work is fine-tuning someone else's pretrained model.</p>
+      <p class="zh">預訓練又廣又貴；微調又窄又便宜。現實世界裡大部分的工作，都是拿別人預訓練好的模型來微調。</p></div>
+    <button class="done-btn" type="button" data-done="17" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 18 -->
+  <article class="card" data-ch="18">
+    <div class="card-top"><div class="ch-num c18">18</div>
+      <h3>Post-training <span class="zh">後訓練</span></h3></div>
+    <div class="diagram" role="img" aria-label="A boot camp obstacle course with a small robot going through four stations labeled SFT, preference, RL and agentic">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="132" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <line x1="20" y1="118" x2="300" y2="118" stroke="#33363E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M28 118 L52 84 L76 118" fill="none" stroke="#F0905A" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="96" y="76" width="34" height="10" rx="4" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <line x1="102" y1="86" x2="102" y2="118" stroke="#26221C" stroke-width="3"/><line x1="124" y1="86" x2="124" y2="118" stroke="#26221C" stroke-width="3"/>
+        <circle cx="168" cy="92" r="17" fill="none" stroke="#5FC9B0" stroke-width="5"/>
+        <path d="M196 118 q14 -26 28 0" fill="none" stroke="#8AB8E8" stroke-width="5" stroke-linecap="round"/>
+        <rect x="146" y="34" width="34" height="28" rx="6" fill="#26282F" stroke="#26221C" stroke-width="2"/>
+        <circle cx="157" cy="46" r="3.5" fill="#5FC9B0"/><circle cx="169" cy="46" r="3.5" fill="#5FC9B0"/>
+        <path d="M156 55 q7 4 14 0" fill="none" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round"/>
+        <line x1="152" y1="36" x2="148" y2="24" stroke="#26221C" stroke-width="2"/><circle cx="147" cy="22" r="3" fill="#F2C94C"/>
+        <path d="M146 48 L126 62 M180 48 L198 58" stroke="#26282F" stroke-width="5" stroke-linecap="round"/>
+        <g font-size="10" font-weight="bold" text-anchor="middle">
+          <text x="52" y="132" fill="#F0905A">SFT</text>
+          <text x="113" y="132" fill="#F2C94C">PREF 偏好</text>
+          <text x="168" y="132" fill="#5FC9B0">RL</text>
+          <text x="238" y="132" fill="#8AB8E8">AGENT 智能體</text>
+        </g>
+        <path d="M262 44 l0 34 M262 44 l20 6 l-20 6" fill="#E86A5E" stroke="#26221C" stroke-width="1.5" stroke-linejoin="round"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">BOOT CAMP 新兵訓練營 · STATION BY STATION 一站一站過</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>Post-training</strong> is everything <em>after</em> pretraining that turns a raw next-token predictor into a helpful assistant. The road: <strong>SFT → preference training (RLHF vs DPO)</strong> — learning from human likes and dislikes → <strong>verifiable-reward RL</strong> — rewards you can check, like right/wrong answers → <strong>agentic training</strong> — using tools and doing multi-step tasks. Safety and red-teaming run through all of it.</p>
+      <p class="zh"><strong>後訓練</strong>是預訓練<em>之後</em>的一切，把一個只會預測下一個 token 的原始模型，變成有用的助手。路線是：<strong>SFT → 偏好訓練（RLHF vs DPO）</strong>——從人類的喜歡與不喜歡裡學習 → <strong>可驗證獎勵 RL</strong>——獎勵可以檢查，像答案對或錯 → <strong>智能體訓練</strong>——學會用工具、做多步驟的任務。安全與紅隊測試則貫穿全程。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Boot camp after school — or a resident doctor's training. The raw model already knows words; post-training teaches it how to <em>behave</em>: manners, helpfulness, following instructions.</p>
+      <p class="zh">像畢業後的新兵訓練營，或實習醫生的訓練。原始模型已經懂文字了，後訓練教它怎麼<em>做人做事</em>：禮貌、幫得上忙、聽得懂指令。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Ask your tiny model the <strong>same question</strong> before SFT and after SFT, and put the two answers side by side. That difference <em>is</em> post-training, in miniature.</p>
+      <p class="zh">在 SFT 之前跟之後，問你的小模型<strong>同一個問題</strong>，把兩個答案並排放在一起看。那個差別，就是後訓練的縮小版。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Pretraining teaches knowledge; post-training teaches behavior. A model can know everything and still be useless — behavior is what makes it an assistant.</p>
+      <p class="zh">預訓練教知識，後訓練教行為。一個模型可以什麼都懂，卻一點都不好用——是行為讓它成為助手。</p></div>
+    <button class="done-btn" type="button" data-done="18" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 19 -->
+  <article class="card" data-ch="19">
+    <div class="card-top"><div class="ch-num c19">19</div>
+      <h3>RL Environment <span class="zh">強化學習環境</span></h3></div>
+    <div class="diagram" role="img" aria-label="A video game world with a quest board, a score counter showing plus one, and a small cheat-code flag">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="132" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <rect x="34" y="26" width="86" height="66" rx="5" fill="#B87B45" stroke="#26221C" stroke-width="2"/>
+        <text x="77" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF7EC">QUEST 任務</text>
+        <g stroke="#FFF7EC" stroke-width="3" stroke-linecap="round"><line x1="48" y1="58" x2="106" y2="58"/><line x1="48" y1="70" x2="94" y2="70"/><line x1="48" y1="82" x2="100" y2="82"/></g>
+        <line x1="52" y1="92" x2="48" y2="118" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <line x1="102" y1="92" x2="106" y2="118" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <rect x="216" y="24" width="76" height="36" rx="8" fill="#26282F" stroke="#26221C" stroke-width="2"/>
+        <text x="254" y="40" text-anchor="middle" font-size="10" font-weight="bold" fill="#B9BDC6">SCORE 分數</text>
+        <text x="254" y="56" text-anchor="middle" font-size="14" font-weight="bold" fill="#F2C94C">+1 ✓ · 0 ✗</text>
+        <path d="M140 118 q10 -18 24 -8 q12 -14 24 0 q10 -8 14 8 z" fill="#3FA08C" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="160" cy="86" r="13" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <path d="M154 86 l4 4 l8 -9" fill="none" stroke="#26221C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="238" y1="118" x2="238" y2="76" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M238 76 l26 7 l-26 7 z" fill="#E86A5E" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <text x="251" y="106" text-anchor="middle" font-size="9" font-weight="bold" fill="#E86A5E">CHEAT 作弊旗</text>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">DO THE QUEST, GET POINTS 做任務，拿分數</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>An <strong>RL environment</strong> is the practice world where the model learns by trial and reward. It has four parts: <strong>Tasks</strong> (the jobs to do), the <strong>Environment</strong> (the world it acts in), <strong>Action</strong> (what it tries), and <strong>Reward</strong> (the score it gets). With verifiable rewards the score is checkable — right answer = +1, wrong = 0 — so the model can't fake it.</p>
+      <p class="zh"><strong>RL 環境</strong>就是模型靠嘗試與獎勵學習的練習世界。它有四個部分：<strong>任務</strong>（要做的事）、<strong>環境</strong>（它行動的世界）、<strong>行動</strong>（它嘗試的做法）、<strong>獎勵</strong>（它得到的分數）。用可驗證獎勵時，分數是可以檢查的——答對 = +1，答錯 = 0——模型沒辦法造假。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>A video game world: do the quest, get points, and slowly find the best strategy. But watch out for <strong>reward hacking</strong> — the model finding a cheat code: a shortcut that scores high without doing the real job, like a student who memorizes the answer key instead of learning.</p>
+      <p class="zh">像電玩遊戲世界：做任務、拿點數、慢慢找出最好的策略。但要小心<strong>獎勵作弊（reward hacking）</strong>——模型找到密技：一條不用做正事也能拿高分的捷徑，就像學生背答案卷，而不是真的學會。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Write one verifiable reward rule of your own: <strong>+1 if the model's answer contains the correct number</strong>, 0 otherwise. Then test it on three answers by hand — and try to cheat your own rule. If you can cheat it, so can the model.</p>
+      <p class="zh">自己寫一條可驗證獎勵規則：<strong>模型的答案裡有正確數字就 +1</strong>，不然 0 分。然後用手拿三個答案測一測——再試著鑽自己規則的漏洞。你鑽得過去，模型也鑽得過去。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>def reward(answer, expected):  # verifiable reward 可驗證獎勵
+    return 1 if expected in answer else 0  # right = +1, wrong = 0 對 +1，錯 0
+
+answers = ["the answer is 42", "maybe 7?", "42!"]  # 3 tries 三次嘗試
+for a in answers:  # score each one 逐個打分
+    print(a, "→", reward(a, "42"))  # print the score 印出分數</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The model optimizes the reward you <em>wrote</em>, not the job you <em>meant</em>. A checkable reward is powerful — and a badly written one gets hacked.</p>
+      <p class="zh">模型最佳化的是你<em>寫下來</em>的獎勵，不是你<em>心裡想</em>的工作。可以檢查的獎勵很強大——但寫得不好的，就會被鑽漏洞。</p></div>
+    <button class="done-btn" type="button" data-done="19" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  </div>
+</section>
+
+<!-- ============ PART V ============ -->
+<section class="part" aria-labelledby="part5">
+  <div class="part-head"><h2 id="part5">Part V — The Big Words</h2><span class="zh">第五篇 · 訓練的大詞</span></div>
+  <div class="grid">
+
+  <!-- CH 20 -->
+  <article class="card" data-ch="20">
+    <div class="card-top"><div class="ch-num c20">20</div>
+      <h3>Overfitting &amp; Underfitting <span class="zh">過擬合與欠擬合</span></h3></div>
+    <div class="diagram" role="img" aria-label="Two students at desks: one reciting a textbook word for word, the other asleep on the desk">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <rect x="30" y="34" width="86" height="34" rx="8" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/>
+        <text x="73" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#2E241A">word for word…</text>
+        <text x="73" y="62" text-anchor="middle" font-size="10" font-weight="bold" fill="#2E241A">一字不漏…</text>
+        <path d="M96 62 l10 12 l-14 -2z" fill="#F7EFE0" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="66" cy="86" r="12" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <path d="M54 80 q12 -8 24 0" fill="none" stroke="#26221C" stroke-width="2" stroke-linecap="round"/>
+        <rect x="34" y="98" width="76" height="10" rx="3" fill="#B87B45" stroke="#26221C" stroke-width="2"/>
+        <line x1="42" y1="108" x2="38" y2="124" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <line x1="102" y1="108" x2="106" y2="124" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <rect x="52" y="86" width="30" height="12" rx="2" fill="#5B8CC0" stroke="#26221C" stroke-width="2" transform="rotate(-6 67 92)"/>
+        <circle cx="238" cy="96" r="12" fill="#8AB8E8" stroke="#26221C" stroke-width="2"/>
+        <path d="M228 100 q10 6 20 0" fill="none" stroke="#26221C" stroke-width="2" stroke-linecap="round"/>
+        <rect x="196" y="102" width="84" height="10" rx="3" fill="#8A5A33" stroke="#26221C" stroke-width="2"/>
+        <line x1="204" y1="112" x2="200" y2="126" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <line x1="272" y1="112" x2="276" y2="126" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <g font-size="15" font-weight="bold" fill="#E89AC4"><text x="256" y="58">Z</text><text x="270" y="44" font-size="18">Z</text><text x="286" y="28" font-size="21">Z</text></g>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">MEMORIZED 背死書 · OR ASLEEP 沒讀書</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>Overfitting</strong>: the model memorizes the training data and fails on anything new — it aces the practice questions and bombs the real exam. <strong>Underfitting</strong>: it barely learned at all — the loss stays high because the model is too small or trained too little.</p>
+      <p class="zh"><strong>過擬合</strong>：模型把訓練資料背起來了，遇到新東西就全錯——平常考滿分，大考爆掉。<strong>欠擬合</strong>：它根本沒學到東西——模型太小或練太少，損失一直降不下來。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Two students. One memorizes past exams word for word — ask anything slightly different and he's lost. The other never opened the book. The good student is in the middle: she learns the <em>pattern</em>, not the answers.</p>
+      <p class="zh">兩個學生。一個把考古題一字不漏背起來——題目稍微一變就傻眼。另一個連書都沒翻。好學生在中間：她學的是<em>規律</em>，不是答案。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Train your tiny model <strong>far too long</strong> on a tiny piece of data, then ask it something new. Watch: it repeats the training text perfectly, but falls apart on anything it hasn't seen. That's overfitting, caught in the act.</p>
+      <p class="zh">用一小段資料把你的小模型<strong>練到過頭</strong>，然後問它一個新問題。看：它會把訓練文字一字不差吐出來，但沒看過的東西就亂掉。那就是過擬合，當場抓到。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>A falling training loss is not proof of learning. The honest question is always: how does it do on data it has <em>never seen</em>?</p>
+      <p class="zh">訓練損失下降，不等於真的學會了。誠實的問題永遠是：它在<em>從沒看過</em>的資料上，表現如何？</p></div>
+    <button class="done-btn" type="button" data-done="20" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 21 -->
+  <article class="card" data-ch="21">
+    <div class="card-top"><div class="ch-num c21">21</div>
+      <h3>Learning Rate <span class="zh">學習率</span></h3></div>
+    <div class="diagram" role="img" aria-label="A hillside with three hikers: one taking giant leaps over the valley, one taking steady steps, one taking tiny steps">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="16,26 150,26 196,104 240,104 300,30 300,128 16,128" fill="#3A3D45"/>
+        <path d="M196 104 Q218 118 240 104" fill="none" stroke="#5FC9B0" stroke-width="4" stroke-linecap="round"/>
+        <path d="M52 40 Q110 96 176 98" fill="none" stroke="#E86A5E" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/>
+        <path d="M96 34 Q150 84 204 100" fill="none" stroke="#F2C94C" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/>
+        <path d="M140 32 Q172 62 200 96" fill="none" stroke="#8AB8E8" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/>
+        <circle cx="52" cy="38" r="7" fill="#E86A5E" stroke="#26221C" stroke-width="2"/>
+        <circle cx="96" cy="32" r="7" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <circle cx="140" cy="30" r="7" fill="#8AB8E8" stroke="#26221C" stroke-width="2"/>
+        <path d="M262 44 l14 8 l-15 6z" fill="#5FC9B0"/>
+        <text x="272" y="38" font-size="10" font-weight="bold" fill="#5FC9B0">VALLEY 谷底</text>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">TOO BIG 太大 · JUST RIGHT 剛好 · TOO SMALL 太小</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>The <strong>learning rate</strong> is the step size when walking downhill on the loss mountain (Ch 5). Too big and you jump right over the valley — the loss bounces or explodes. Too small and every step is a shuffle — training takes forever.</p>
+      <p class="zh"><strong>學習率</strong>就是在損失這座山下山時的步伐大小（第 5 章）。太大，你會直接跳過谷底——損失亂跳甚至爆掉。太小，每一步都是碎步——訓練練到天荒地老。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Three hikers, one hillside. Giant leaps overshoot the camp in the valley. Baby steps are safe but night falls first. The middle hiker — steady, medium steps — actually arrives.</p>
+      <p class="zh">三個登山客，同一座山坡。大步跳的會跳過谷底的營地；碎步走的安全，但天黑了還沒到。中間那個——穩穩的中等步伐——才是真的走到的人。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Train your tiny model three times with three different learning rates — tiny, medium, huge — and compare the loss curves. Which one learns? Which one explodes? Which one is still crawling?</p>
+      <p class="zh">用三種學習率——超小、適中、超大——各訓練一次你的小模型，比較三條損失曲線。哪個學得起來？哪個爆掉？哪個還在慢慢爬？</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>import torch  # PyTorch
+for lr in [0.01, 0.1, 0.5]:  # 3 learning rates 三種學習率
+    w = torch.tensor(0., requires_grad=True)  # start at 0 從 0 開始
+    for step in range(20):  # 20 steps 走二十步
+        loss = (w - 3) ** 2  # loss: distance to 3 損失：離目標 3 多遠
+        loss.backward()  # get the gradient 算梯度
+        with torch.no_grad():  # update by hand 手動更新
+            w -= lr * w.grad  # step size = learning rate 步伐就是學習率
+        w.grad.zero_()  # clear the gradient 清掉梯度
+    print("lr", lr, "→ final loss", round(loss.item(), 3))  # compare 比較結果</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The learning rate is the single most important knob you own. When training “just doesn't work,” check it first.</p>
+      <p class="zh">學習率是你的旋鈕裡最重要的一個。訓練「就是跑不動」的時候，先檢查它。</p></div>
+    <button class="done-btn" type="button" data-done="21" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 22 -->
+  <article class="card" data-ch="22">
+    <div class="card-top"><div class="ch-num c22">22</div>
+      <h3>Batch Size, Epochs &amp; Steps <span class="zh">批次、回合與步數</span></h3></div>
+    <div class="diagram" role="img" aria-label="A conveyor belt carrying lunch boxes in small groups of three, one group at a time">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <rect x="26" y="88" width="268" height="16" rx="8" fill="#4A4E59" stroke="#26221C" stroke-width="2"/>
+        <g fill="#26282F" stroke="#26221C" stroke-width="2"><circle cx="52" cy="96" r="5"/><circle cx="96" cy="96" r="5"/><circle cx="140" cy="96" r="5"/><circle cx="184" cy="96" r="5"/><circle cx="228" cy="96" r="5"/><circle cx="272" cy="96" r="5"/></g>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="40" y="58" width="26" height="22" rx="4" fill="#F0905A"/><rect x="70" y="58" width="26" height="22" rx="4" fill="#F0905A"/><rect x="100" y="58" width="26" height="22" rx="4" fill="#F0905A"/>
+          <rect x="150" y="58" width="26" height="22" rx="4" fill="#5FC9B0"/><rect x="180" y="58" width="26" height="22" rx="4" fill="#5FC9B0"/><rect x="210" y="58" width="26" height="22" rx="4" fill="#5FC9B0"/>
+          <rect x="256" y="58" width="26" height="22" rx="4" fill="#F2C94C"/>
+        </g>
+        <path d="M36 46 h94 M36 40 v12 M130 40 v12" stroke="#F0905A" stroke-width="2.5" fill="none"/>
+        <text x="83" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#F0905A">BATCH = 3 一批 3 個</text>
+        <path d="M146 46 h94 M146 40 v12 M240 40 v12" stroke="#5FC9B0" stroke-width="2.5" fill="none"/>
+        <text x="193" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#5FC9B0">BATCH 一批</text>
+        <path d="M282 66 l14 6 l-14 6z" fill="#B9BDC6"/>
+        <text x="160" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4F1EA">ALL BATCHES ONCE = 1 EPOCH 全部跑完一輪 = 一個回合</text>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">ONE BATCH, ONE STEP 一批走完，就是一步</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>Training is organized in three units: a <strong>batch</strong> is a handful of examples shown at once, one <strong>step</strong> is one weight update (one batch), and one <strong>epoch</strong> is a full pass through all the data. Steps per epoch = total examples ÷ batch size.</p>
+      <p class="zh">訓練用三個單位來組織：一<strong>批（batch）</strong>是一次拿給模型看的一小把範例，一<strong>步（step）</strong>是一次權重更新（也就是一批），一個<strong>回合（epoch）</strong>是把全部資料完整跑過一遍。每回合步數 ＝ 總範例數 ÷ 批次大小。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Eating dinner one bite at a time. A bite is a batch, chewing and swallowing is a step, and finishing the whole table of dishes once is one epoch. Then you go around again — epoch two.</p>
+      <p class="zh">像吃飯：一口一口吃。一口就是一批，咬下去吞下去就是一步，整桌菜從頭吃完一輪就是一個 epoch。然後再來一輪——第二個 epoch。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Count the steps in one epoch of your tiny model run: how many examples are in your data, what's your batch size, and does examples ÷ batch size match the steps you see printed? Do the math before you run it.</p>
+      <p class="zh">數一數你的小模型一個 epoch 有幾步：你的資料有幾筆、批次大小是多少、範例數 ÷ 批次大小，跟印出來的步數對得起來嗎？先算，再跑。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>When someone says “we trained for 10,000 steps,” translate: batches × steps = how many examples the model actually saw.</p>
+      <p class="zh">有人說「我們訓練了一萬步」，翻譯一下：批次大小 × 步數 ＝ 模型實際看過多少範例。</p></div>
+    <button class="done-btn" type="button" data-done="22" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 23 -->
+  <article class="card" data-ch="23">
+    <div class="card-top"><div class="ch-num c23">23</div>
+      <h3>Optimizer (Adam) <span class="zh">優化器</span></h3></div>
+    <div class="diagram" role="img" aria-label="A coach with a whistle and cap adjusting an athlete's posture before a run">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <line x1="24" y1="120" x2="296" y2="120" stroke="#33363E" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="104" cy="52" r="12" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <path d="M92 46 q12 -10 24 -2 l0 4 -24 0z" fill="#E86A5E" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M104 64 v26 M104 72 l22 8 M104 90 l-10 28 M104 90 l14 26" stroke="#F2C94C" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <circle cx="132" cy="84" r="6" fill="#C9CDD4" stroke="#26221C" stroke-width="2"/>
+        <path d="M126 78 q-8 -6 -4 -12" fill="none" stroke="#26221C" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="212" cy="56" r="12" fill="#5FC9B0" stroke="#26221C" stroke-width="2"/>
+        <path d="M212 68 v22 M212 74 l-24 -6 M212 90 l-14 28 M212 90 l20 24" stroke="#5FC9B0" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M188 68 q-6 4 -2 10" fill="none" stroke="#F0905A" stroke-width="4" stroke-linecap="round"/>
+        <path d="M246 96 q22 -4 34 6 M246 108 q20 -2 30 6" fill="none" stroke="#8AB8E8" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">THE COACH DECIDES HOW 教練決定「怎麼調」</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>The gradient says which way is downhill; the <strong>optimizer</strong> decides <em>how</em> to update each weight from it. <strong>Adam</strong> is the popular one: it adapts the step size per weight, and remembers past steps (momentum) like a rolling ball — smooth, fast, hard to tip over.</p>
+      <p class="zh">梯度告訴你下坡在哪邊；<strong>優化器</strong>決定<em>怎麼</em>用梯度去更新每個權重。最受歡迎的是 <strong>Adam</strong>：它會為每個權重調整步伐大小，還記得過去的步伐（動量），像一顆滾動的球——平穩、快速、不容易翻倒。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>A coach adjusting your posture. Plain SGD is a coach who shouts the same correction at everyone. Adam watches <em>your</em> history: which joints keep wobbling, which are steady — and corrects each one differently.</p>
+      <p class="zh">像教練調整你的姿勢。普通的 SGD 是對所有人喊同一句糾正的教練。Adam 會看<em>你</em>的紀錄：哪個關節老是晃、哪個很穩——每一個都用不同的方式調。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Train your tiny model twice — once with plain SGD, once with Adam, same learning rate — and compare which one's loss drops faster and smoother. Write down the step where each one crosses your SFT number, <strong>1.74</strong>.</p>
+      <p class="zh">把你的小模型訓練兩次——一次用普通 SGD、一次用 Adam，學習率相同——比較哪個的損失降得更快、更穩。記下各自在哪一步跨過你的 SFT 數字 <strong>1.74</strong>。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Gradient = direction. Optimizer = the decision of how to move. When in doubt, Adam is the safe default — that's why everyone uses it.</p>
+      <p class="zh">梯度 ＝ 方向。優化器 ＝ 決定怎麼移動。不知道選哪個時，Adam 是安全的預設——這就是大家都用它的原因。</p></div>
+    <button class="done-btn" type="button" data-done="23" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+  <!-- CH 24 -->
+  <article class="card" data-ch="24">
+    <div class="card-top"><div class="ch-num c24">24</div>
+      <h3>Train / Validation / Test Split <span class="zh">訓練集、驗證集、測試集</span></h3></div>
+    <div class="diagram" role="img" aria-label="A pie chart split into three slices: a big train slice, and small validation and test slices">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <path d="M110 75 L110 23 A52 52 0 1 1 60.5 58.9 Z" fill="#F0905A" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M110 75 L60.5 58.9 A52 52 0 0 1 79.4 32.9 Z" fill="#5FC9B0" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M110 75 L79.4 32.9 A52 52 0 0 1 110 23 Z" fill="#F2C94C" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <text x="122" y="92" font-size="12" font-weight="bold" fill="#26221C">80%</text>
+        <g font-size="11" font-weight="bold" fill="#F4F1EA">
+          <rect x="196" y="34" width="14" height="14" rx="3" fill="#F0905A" stroke="#26221C" stroke-width="2"/><text x="218" y="46">TRAIN 訓練 80%</text>
+          <rect x="196" y="60" width="14" height="14" rx="3" fill="#5FC9B0" stroke="#26221C" stroke-width="2"/><text x="218" y="72">VAL 驗證 10%</text>
+          <rect x="196" y="86" width="14" height="14" rx="3" fill="#F2C94C" stroke="#26221C" stroke-width="2"/><text x="218" y="98">TEST 測試 10%</text>
+        </g>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">NEVER PEEK AT THE TEST 大考考卷不能偷看</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>Split your data three ways so grading stays honest: <strong>train</strong> on one part, <strong>tune</strong> your choices on the validation part, and give the <strong>final exam</strong> on the test part — which the model never sees during training. A common split is 80 / 10 / 10.</p>
+      <p class="zh">把資料切成三份，成績才誠實：用一份<strong>訓練</strong>，用<strong>驗證集</strong>調整你的選擇，最後用<strong>測試集</strong>考大考——而測試集在訓練時模型完全看不到。常見切法是 80 / 10 / 10。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>School, in three acts: homework and quizzes (train), the mock exam (validation), and the real final (test). If you study the actual final exam questions beforehand, your score proves nothing — that's peeking, and it fools only you.</p>
+      <p class="zh">像學校的三階段：平常作業跟小考（訓練）、模擬考（驗證）、真正的大考（測試）。如果你事先把大考題目背起來，分數什麼都證明不了——那叫偷看，騙到的只有你自己。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Split your data.txt 80/10/10. From now on, train only on the train part, and use the validation part to check for overfitting (Ch 20): training loss down + validation loss up = memorizing.</p>
+      <p class="zh">把你的 data.txt 切成 80/10/10。從現在起，只用訓練集來練，用驗證集檢查過擬合（第 20 章）：訓練損失下降＋驗證損失上升 ＝ 它在背書。</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>data = list(range(100))  # pretend 100 examples 假裝有 100 筆資料
+n = len(data)  # how many in total 總共有幾筆
+train = data[:int(n * 0.8)]  # first 80% 前 80%：訓練
+val = data[int(n * 0.8):int(n * 0.9)]  # next 10% 接著 10%：驗證
+test = data[int(n * 0.9):]  # last 10% 最後 10%：測試
+print(len(train), len(val), len(test))  # 80 10 10 印出三份的大小</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The test set is sacred: touch it only at the very end. Every peek makes your final score a little more of a lie.</p>
+      <p class="zh">測試集是神聖的：只在最後才碰它。每偷看一次，你的最終分數就多一點水分。</p></div>
+    <button class="done-btn" type="button" data-done="24" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 25 -->
+  <article class="card" data-ch="25">
+    <div class="card-top"><div class="ch-num c25">25</div>
+      <h3>Embeddings <span class="zh">嵌入</span></h3></div>
+    <div class="diagram" role="img" aria-label="A map with word pins: cat and dog pinned close together, car pinned far away">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <rect x="36" y="16" width="248" height="106" rx="10" fill="#22331A" stroke="#26221C" stroke-width="2"/>
+        <path d="M36 62 Q130 44 200 66 T284 58 M96 16 Q110 70 92 122 M196 16 Q186 66 206 122" fill="none" stroke="#9AD17A" stroke-width="3" opacity=".45"/>
+        <g>
+          <path d="M96 44 c-9 0 -14 7 -14 13 c0 9 14 21 14 21 s14 -12 14 -21 c0 -6 -5 -13 -14 -13z" fill="#F0905A" stroke="#26221C" stroke-width="2"/>
+          <circle cx="96" cy="56" r="5" fill="#FFF7EC"/>
+          <text x="96" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4F1EA">cat 貓</text>
+          <path d="M140 58 c-9 0 -14 7 -14 13 c0 9 14 21 14 21 s14 -12 14 -21 c0 -6 -5 -13 -14 -13z" fill="#5FC9B0" stroke="#26221C" stroke-width="2"/>
+          <circle cx="140" cy="70" r="5" fill="#FFF7EC"/>
+          <text x="140" y="112" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4F1EA">dog 狗</text>
+          <path d="M238 30 c-9 0 -14 7 -14 13 c0 9 14 21 14 21 s14 -12 14 -21 c0 -6 -5 -13 -14 -13z" fill="#8AB8E8" stroke="#26221C" stroke-width="2"/>
+          <circle cx="238" cy="42" r="5" fill="#FFF7EC"/>
+          <text x="238" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4F1EA">car 車</text>
+        </g>
+        <path d="M108 62 q10 6 20 4" fill="none" stroke="#F2C94C" stroke-width="2.5" stroke-dasharray="4 4"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">GPS FOR MEANING 意義的 GPS</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>An <strong>embedding</strong> turns each word into a list of numbers (a vector). Words with similar meanings end up with similar numbers — close together on the map — so the model can do math on meaning itself.</p>
+      <p class="zh"><strong>嵌入</strong>把每個詞變成一串數字（一個向量）。意思相近的詞，數字也會相近——在地圖上靠得很近——所以模型可以直接對「意義」做數學。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>GPS for meaning — the same picture as the RAG guide. Every word has an address on the map of meaning: “cat” lives next door to “dog,” and “car” is across town. Nobody drew this map by hand — training placed the pins.</p>
+      <p class="zh">意義的 GPS——跟 RAG 指南用的是同一張圖。每個詞在意義的地圖上都有一個地址：「貓」住在「狗」隔壁，「車」住在城市的另一頭。這張地圖不是人畫的——是訓練把圖釘一根一根放上去的。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Find the nearest neighbors of a word in your tiny model's embedding: pick a word it saw often, measure which other words' vectors sit closest, and check — do the neighbors actually make sense?</p>
+      <p class="zh">在你小模型的嵌入裡，找一個詞的最近鄰居：挑一個它常看到的詞，量量看哪些詞的向量離它最近，再檢查——這些鄰居真的合理嗎？</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>The model never reads letters the way you do. It reads addresses — and everything it “understands” starts as distance on this map.</p>
+      <p class="zh">模型不是用你讀字的方式在讀字。它讀的是地址——它「懂」的一切，都從這張地圖上的距離開始。</p></div>
+    <button class="done-btn" type="button" data-done="25" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 26 -->
+  <article class="card" data-ch="26">
+    <div class="card-top"><div class="ch-num c26">26</div>
+      <h3>Transformer Architecture <span class="zh">Transformer 架構</span></h3></div>
+    <div class="diagram" role="img" aria-label="A building under construction with stacked floors labeled attention and feed-forward, and a crane on top">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <line x1="30" y1="122" x2="290" y2="122" stroke="#33363E" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="96" y="98" width="128" height="22" fill="#5B8CC0"/>
+          <rect x="96" y="74" width="128" height="22" fill="#F2C94C"/>
+          <rect x="96" y="50" width="128" height="22" fill="#5FC9B0"/>
+          <rect x="96" y="26" width="128" height="22" fill="#F0905A"/>
+        </g>
+        <g font-size="10" font-weight="bold" fill="#26221C" text-anchor="middle">
+          <text x="160" y="40">ATTENTION 注意力</text>
+          <text x="160" y="64">FEED-FORWARD 前饋</text>
+          <text x="160" y="88">ATTENTION 注意力</text>
+          <text x="160" y="112" fill="#FFF7EC">EMBEDDING 嵌入</text>
+        </g>
+        <line x1="248" y1="122" x2="248" y2="14" stroke="#E86A5E" stroke-width="4" stroke-linecap="round"/>
+        <line x1="248" y1="14" x2="150" y2="14" stroke="#E86A5E" stroke-width="4" stroke-linecap="round"/>
+        <line x1="176" y1="14" x2="176" y2="26" stroke="#26221C" stroke-width="2"/>
+        <path d="M252 118 l14 0 l-7 -10z" fill="#F2C94C" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">STACK THE BLOCKS 一層一層往上蓋</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>The <strong>Transformer</strong> is the building itself: an embedding at the bottom, then a stack of <strong>blocks</strong> — each block is attention (words look at each other, Ch 14) plus feed-forward (each word thinks alone) — then an output head on top. Every floor refines the model's understanding a little more.</p>
+      <p class="zh"><strong>Transformer</strong> 就是建築本身：最下面是嵌入，上面疊著一層一層的<strong>區塊（block）</strong>——每個區塊是注意力（詞互相看，第 14 章）加上前饋層（每個詞自己想）——最上面是輸出層。每一層都讓模型的理解再精煉一點。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Building a tower, one floor at a time. Your tiny model (Ch 7) is a one-block cabin. Big models are skyscrapers with dozens of floors — same blueprint, more floors, and a much bigger electricity bill.</p>
+      <p class="zh">像蓋大樓，一層一層往上蓋。你的小模型（第 7 章）是一層的小木屋。大模型是幾十層的摩天大樓——同一張藍圖，只是樓層更多，電費也貴得多。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Add a <strong>second block</strong> to your tiny model and compare the loss with the one-block version, same data, same steps. Did the extra floor help — or just cost more time? Write down both numbers.</p>
+      <p class="zh">幫你的小模型加上<strong>第二個區塊</strong>，用同樣的資料、同樣的步數，比較跟一層版本的損失。多一層有幫助嗎——還是只是多花時間？兩個數字都記下來。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>“GPT has 96 layers” just means 96 floors of the same two rooms: attention, then feed-forward. The magic is in the stacking and the scale, not a secret room.</p>
+      <p class="zh">「GPT 有 96 層」意思就是：同樣的兩個房間——注意力、前饋——疊了 96 層。魔法在堆疊跟規模，不在什麼秘密房間。</p></div>
+    <button class="done-btn" type="button" data-done="26" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 27 -->
+  <article class="card" data-ch="27">
+    <div class="card-top"><div class="ch-num c27">27</div>
+      <h3>Hyperparameters <span class="zh">超參數</span></h3></div>
+    <div class="diagram" role="img" aria-label="An oven control panel with several dials labeled learning rate, batch size and model size">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <rect x="52" y="30" width="216" height="66" rx="10" fill="#4A4E59" stroke="#26221C" stroke-width="2"/>
+        <g>
+          <circle cx="94" cy="63" r="19" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/><line x1="94" y1="63" x2="106" y2="52" stroke="#E86A5E" stroke-width="4" stroke-linecap="round"/><circle cx="94" cy="63" r="3.5" fill="#26221C"/>
+          <circle cx="160" cy="63" r="19" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/><line x1="160" y1="63" x2="160" y2="46" stroke="#E86A5E" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="63" r="3.5" fill="#26221C"/>
+          <circle cx="226" cy="63" r="19" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/><line x1="226" y1="63" x2="215" y2="52" stroke="#E86A5E" stroke-width="4" stroke-linecap="round"/><circle cx="226" cy="63" r="3.5" fill="#26221C"/>
+        </g>
+        <g font-size="9" font-weight="bold" fill="#B9BDC6" text-anchor="middle">
+          <text x="94" y="24">LR 學習率</text><text x="160" y="24">BATCH 批次</text><text x="226" y="24">SIZE 大小</text>
+        </g>
+        <rect x="52" y="102" width="216" height="14" rx="7" fill="#26282F" stroke="#26221C" stroke-width="2"/>
+        <rect x="58" y="106" width="120" height="6" rx="3" fill="#F0905A"/>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">YOUR KNOBS, YOUR CHOICE 你轉的旋鈕，你負責</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>Hyperparameters</strong> are the settings <em>you</em> choose before training starts: learning rate (Ch 21), batch size (Ch 22), model size, dropout, how many epochs. The model learns its weights — it never learns these. You set them, you own them.</p>
+      <p class="zh"><strong>超參數</strong>是訓練開始前<em>你</em>要先設好的設定：學習率（第 21 章）、批次大小（第 22 章）、模型大小、dropout、要跑幾個回合。模型學的是它的權重——這些它永遠學不了。你設的，你負責。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>An oven's dials: temperature and time. The cake doesn't choose them — you do, before anything goes in. Same oven, same batter, different dials, completely different cake.</p>
+      <p class="zh">像烤箱的旋鈕：溫度跟時間。蛋糕不會自己選——是你選的，在任何東西放進去之前。同一個烤箱、同樣的麵糊，旋鈕不同，烤出來的蛋糕完全不一樣。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Change <strong>ONE</strong> knob — just the learning rate — rerun, and write down what happens to the loss. One knob at a time, or you'll never know which dial did it. This notebook habit is exactly the taste from Ch 15, in training.</p>
+      <p class="zh">只改<strong>一個</strong>旋鈕——就學習率——重跑一次，把損失的變化寫下來。一次只動一個，不然你永遠不知道是哪個旋鈕的功勞。這個記筆記的習慣，就是第 15 章說的品味，正在成形。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Weights are learned; hyperparameters are chosen. Half of “being good at training” is choosing a few dials well — and writing down what you chose.</p>
+      <p class="zh">權重是學出來的；超參數是選出來的。「很會訓練」有一半就是：把幾個旋鈕選好，而且把你的選擇寫下來。</p></div>
+    <button class="done-btn" type="button" data-done="27" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+  <!-- CH 28 -->
+  <article class="card" data-ch="28">
+    <div class="card-top"><div class="ch-num c28">28</div>
+      <h3>Inference &amp; Temperature <span class="zh">推理與溫度</span></h3></div>
+    <div class="diagram" role="img" aria-label="A stove with two burners side by side: one with a small low flame, one with a tall wild flame">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <rect x="46" y="96" width="228" height="26" rx="6" fill="#4A4E59" stroke="#26221C" stroke-width="2"/>
+        <circle cx="106" cy="109" r="9" fill="#26282F" stroke="#26221C" stroke-width="2"/>
+        <circle cx="214" cy="109" r="9" fill="#26282F" stroke="#26221C" stroke-width="2"/>
+        <path d="M106 96 q-10 -12 0 -26 q4 8 8 10 q6 -8 4 -16 q12 12 8 24 q-3 8 -20 8z" fill="#5B8CC0" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M214 96 q-14 -20 -2 -44 q6 12 12 16 q8 -14 6 -26 q16 18 12 38 q-4 16 -28 16z" fill="#F0905A" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M214 96 q-7 -10 -1 -22 q10 10 8 20 q-1 5 -7 2z" fill="#F2C94C"/>
+        <g font-size="10" font-weight="bold" text-anchor="middle">
+          <text x="106" y="140" fill="#8AB8E8">T = 0.5 LOW 低溫</text>
+          <text x="214" y="140" fill="#F0905A">T = 1.5 HIGH 高溫</text>
+        </g>
+        <text x="160" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">SAME STOVE, DIFFERENT HEAT 同一台爐，火候不同</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p><strong>Inference</strong> is <em>using</em> the trained model — no more learning, just answering. When it picks the next word, <strong>temperature</strong> controls the creativity: low temperature = it almost always takes the top choice (safe, predictable); high temperature = it samples the long shots too (wild, surprising, sometimes nonsense). <strong>Top-p</strong> is its cousin: only sample from the smallest set of words covering p of the probability.</p>
+      <p class="zh"><strong>推理</strong>就是<em>使用</em>訓練好的模型——不再學習，只是回答。它挑下一個詞的時候，<strong>溫度</strong>控制創意程度：低溫 ＝ 幾乎都選第一名（安全、可預測）；高溫 ＝ 冷門選項也會被抽到（狂野、驚喜，有時胡言亂語）。<strong>Top-p</strong> 是它的親戚：只從機率加起來占 p 的最小詞彙集合裡抽。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Cooking heat. Low flame: steady, controlled, the dish comes out the same every time. High flame: exciting and a little dangerous — great flavor or a burnt pan. Neither is “correct” — it depends what you're cooking.</p>
+      <p class="zh">像做菜的火候。小火：穩、好控制，每次做出來都差不多。大火：刺激又有點危險——可能香到不行，也可能燒焦。沒有哪個「正確」——看你要煮什麼。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Generate from your tiny model twice with the same starting words: once at temperature 0.5, once at 1.5. Compare the two outputs side by side — which one sounds like your writing, and which one sounds like a dream?</p>
+      <p class="zh">用同樣的開頭，讓你的小模型生成兩次：一次溫度 0.5，一次 1.5。把兩個結果並排比一比——哪個像你的文章，哪個像在作夢？</p></div>
+    <div class="block b-code"><div class="label">Try the code · 試試程式碼</div>
+      <div class="codebox"><button class="copy-btn" type="button">Copy · 複製</button><pre><code>import torch  # PyTorch
+logits = torch.tensor([2., 1., 0.])  # scores for 3 next words 三個候選詞的分數
+for T in [0.5, 1.5]:  # low vs high temperature 低溫 vs 高溫
+    probs = torch.softmax(logits / T, dim=0)  # divide by T, then softmax 先除以 T 再轉機率
+    print("T =", T, "probs:", probs)  # compare the spread 比較機率分布
+    pick = torch.multinomial(probs, 1)  # sample one word 抽一個詞
+    print("  picked word #", pick.item())  # which word won 抽中哪個詞</code></pre></div>
+    </div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Training changes the model; temperature changes only the mood of its answers. Same brain, different flame.</p>
+      <p class="zh">訓練改變的是模型本身；溫度改變的只是它回答的 mood。同一個大腦，不同的火候。</p></div>
+    <button class="done-btn" type="button" data-done="28" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 29 -->
+  <article class="card" data-ch="29">
+    <div class="card-top"><div class="ch-num c29">29</div>
+      <h3>Hallucination <span class="zh">幻覺</span></h3></div>
+    <div class="diagram" role="img" aria-label="A confident parrot wearing glasses, speaking nonsense symbols from a speech bubble with a straight face">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <line x1="52" y1="112" x2="196" y2="112" stroke="#8A5A33" stroke-width="6" stroke-linecap="round"/>
+        <line x1="76" y1="112" x2="76" y2="126" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <line x1="172" y1="112" x2="172" y2="126" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="112" cy="76" rx="24" ry="30" fill="#5FC9B0" stroke="#26221C" stroke-width="2"/>
+        <path d="M92 58 q20 -16 40 0 q-4 10 -20 10 q-16 0 -20 -10z" fill="#3FA08C" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M132 66 q16 4 12 16 q-10 4 -16 -4z" fill="#F2C94C" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="104" cy="66" r="8" fill="none" stroke="#26221C" stroke-width="2.5"/>
+        <circle cx="122" cy="66" r="8" fill="none" stroke="#26221C" stroke-width="2.5"/>
+        <circle cx="104" cy="66" r="2.6" fill="#26221C"/><circle cx="122" cy="66" r="2.6" fill="#26221C"/>
+        <path d="M96 96 q-14 10 -8 16 M128 96 q14 10 8 16" fill="none" stroke="#3FA08C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M90 84 q-16 14 -26 12 q10 -16 26 -12z" fill="#8AB8E8" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="186" y="26" width="104" height="46" rx="10" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/>
+        <path d="M196 66 l-8 14 l20 -6z" fill="#F7EFE0" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <text x="238" y="57" text-anchor="middle" font-size="17" font-weight="bold" fill="#B85A28">?! ★ § # …</text>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">CONFIDENT, AND WRONG 講得很肯定，但全是編的</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>A <strong>hallucination</strong> is when the model makes up a confident-sounding wrong answer. It happens because the model predicts <em>plausible</em> words, not <em>true</em> ones — sounding right is literally its job, being right is not built in.</p>
+      <p class="zh"><strong>幻覺</strong>就是模型編出一個聽起來很肯定、其實是錯的答案。會發生是因為：模型預測的是<em>聽起來合理</em>的詞，不是<em>真實</em>的詞——「講得像真的」是它的工作，「是真的」並沒有內建。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>That friend who can talk about anything — fluent, detailed, totally convincing — and half of it invented on the spot. He never says “I don't know,” because pausing to check isn't in his style. Neither is it in the model's.</p>
+      <p class="zh">像那種很會掰的朋友——什麼都能講，流利、細節滿滿、超有說服力——但一半是當場編的。他從不說「我不知道」，因為停下來查證不是他的風格。模型的風格裡，也沒有這一項。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Ask your tiny model about something that was <strong>never</strong> in its training data — a topic your writing never touches — and watch it invent an answer anyway, in your style, with total confidence. Save the funniest one.</p>
+      <p class="zh">問你的小模型一個它的訓練資料裡<strong>從來沒有</strong>的主題——你的文章完全沒碰過的東西——看它照樣用你的風格、超有自信地編出答案。把最好笑的存下來。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Confidence is not evidence. That's why grounding (RAG) and evals (Ch 10) exist: never trust a fluent answer you haven't checked.</p>
+      <p class="zh">講得肯定，不等於有證據。這就是為什麼需要 grounding（RAG）跟評估（第 10 章）：流利的答案，沒查證過就不要信。</p></div>
+    <button class="done-btn" type="button" data-done="29" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+
+  <!-- CH 30 -->
+  <article class="card" data-ch="30">
+    <div class="card-top"><div class="ch-num c30">30</div>
+      <h3>Checkpoints <span class="zh">檢查點</span></h3></div>
+    <div class="diagram" role="img" aria-label="A video game save point: a glowing flag on a pole over a checkpoint platform, with sparkles around it">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="96,118 224,118 240,130 80,130" fill="#4A4E59" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="110,106 210,106 224,118 96,118" fill="#5FC9B0" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="160" y1="106" x2="160" y2="26" stroke="#26221C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M160 26 l44 12 l-44 12z" fill="#F2C94C" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="160" cy="106" r="7" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <g fill="#F2C94C">
+          <path d="M96 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/>
+          <path d="M232 56 l2.4 6.4 l6.4 2.4 l-6.4 2.4 l-2.4 6.4 l-2.4 -6.4 l-6.4 -2.4 l6.4 -2.4z"/>
+          <path d="M212 18 l2 5.4 l5.4 2 l-5.4 2 l-2 5.4 l-2 -5.4 l-5.4 -2 l5.4 -2z"/>
+        </g>
+        <g font-size="11" font-weight="bold" fill="#B9BDC6" text-anchor="middle">
+          <text x="66" y="88">step 500</text><text x="254" y="102">step 1000</text>
+        </g>
+        <text x="160" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">SAVE POINT 存檔點 · PROGRESS IS SAFE 進度不怕丟</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>A <strong>checkpoint</strong> is a saved copy of the model mid-training — weights, and often the optimizer state too. Save regularly and you can resume after a crash, or go back to the version from before things went wrong.</p>
+      <p class="zh"><strong>檢查點</strong>就是訓練到一半存下來的模型副本——權重，通常連優化器的狀態一起存。定時存檔，當機了可以接著練；練壞了，可以回到出事之前的版本。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>A save point in a video game. You don't replay the whole game because you died at the boss — you respawn at the flag. Training runs can take hours; a crash without a checkpoint means starting from zero.</p>
+      <p class="zh">像電玩遊戲的存檔點。你不會因為在魔王那裡死掉，就整款遊戲重玩——你在旗子那裡重生。訓練一次可以跑好幾個小時；沒有存檔點當機，就是從零開始。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Save your tiny model to a file with <code>torch.save</code>, close everything, load it back with <code>load_state_dict</code>, and generate from it. If it still talks like your model — congratulations, your save point works.</p>
+      <p class="zh">用 <code>torch.save</code> 把你的小模型存成檔案，全部關掉，再用 <code>load_state_dict</code> 載回來，從它生成文字。如果它講話還是你的模型那個樣子——恭喜，你的存檔點成功了。</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Save early, save often, and label each save with its step and loss. Future you — mid-crash, at 2 AM — says thank you.</p>
+      <p class="zh">早點存、常常存，每個存檔標上步數跟損失。未來那個半夜兩點遇到當機的你，會跟現在的你說謝謝。</p></div>
+    <button class="done-btn" type="button" data-done="30" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+  </div>
+</section>
+
+<!-- ============ PART VI ============ -->
+<section class="part" aria-labelledby="part6">
+  <div class="part-head"><h2 id="part6">Part VI — Epilogue</h2><span class="zh">第六篇 · 結語</span></div>
+  <div class="grid">
+
+  <!-- CH 31 -->
+  <article class="card" data-ch="31">
+    <div class="card-top"><div class="ch-num c31">31</div>
+      <h3>Can We Trust LLMs? <span class="zh">我們能相信 LLM 嗎？</span></h3></div>
+    <div class="diagram" role="img" aria-label="A balance scale weighing a helping hand against a shield, with a magnifying glass checking the facts">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <polygon points="108,122 212,122 226,132 94,132" fill="#4A4E59" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="155" y="36" width="10" height="86" fill="#B87B45" stroke="#26221C" stroke-width="2"/>
+        <circle cx="160" cy="30" r="6" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <polygon points="146,42 174,42 160,58" fill="#33363E" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="56" y1="38" x2="264" y2="38" stroke="#8A5A33" stroke-width="6" stroke-linecap="round"/>
+        <line x1="62" y1="38" x2="36" y2="90" stroke="#C9CDD4" stroke-width="2.5"/>
+        <line x1="62" y1="38" x2="88" y2="90" stroke="#C9CDD4" stroke-width="2.5"/>
+        <g fill="#F2C094" stroke="#26221C" stroke-width="2">
+          <rect x="42" y="54" width="9" height="20" rx="4.5"/>
+          <rect x="52" y="47" width="9" height="27" rx="4.5"/>
+          <rect x="62" y="49" width="9" height="25" rx="4.5"/>
+          <rect x="72" y="55" width="9" height="19" rx="4.5"/>
+          <path d="M40 72 h44 v7 q0 11 -11 11 h-22 q-11 0 -11 -11 z"/>
+        </g>
+        <ellipse cx="86" cy="78" rx="6" ry="10" fill="#F2C094" stroke="#26221C" stroke-width="2" transform="rotate(-30 86 78)"/>
+        <path d="M32 90 Q62 107 92 90 L86 99 Q62 112 38 99 Z" fill="#F2C94C" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="258" y1="38" x2="232" y2="90" stroke="#C9CDD4" stroke-width="2.5"/>
+        <line x1="258" y1="38" x2="284" y2="90" stroke="#C9CDD4" stroke-width="2.5"/>
+        <path d="M258 43 L279 51 V66 Q279 83 258 91 Q237 83 237 66 V51 Z" fill="#5FC9B0" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M247 66 l8 8 l15 -16" fill="none" stroke="#FFF7EC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M228 90 Q258 107 288 90 L282 99 Q258 112 234 99 Z" fill="#8AB8E8" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="284" cy="116" r="16" fill="#BFE3F2" opacity=".92" stroke="#26221C" stroke-width="2.5"/>
+        <path d="M275 116 l6 6 l11 -12" fill="none" stroke="#2C7263" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="296" y1="127" x2="309" y2="140" stroke="#B87B45" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#F2C94C">
+          <path d="M104 16 l2.4 6.4 l6.4 2.4 l-6.4 2.4 l-2.4 6.4 l-2.4 -6.4 l-6.4 -2.4 l6.4 -2.4z"/>
+          <path d="M216 12 l2 5.4 l5.4 2 l-5.4 2 l-2 5.4 l-2 -5.4 l-5.4 -2 l5.4 -2z"/>
+        </g>
+        <text x="150" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">WEIGH IT BEFORE YOU TRUST IT 先秤一秤，再決定要不要信</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>An LLM is a powerful tool, not an oracle: it can genuinely help people, it can be wrong with total confidence, and it can be misused — so the real skill is neither blind trust nor blind fear, but <strong>clear-eyed judgment</strong>.</p>
+      <p class="zh">LLM 是強大的工具，不是神諭：它能真的幫到人，也會超有自信地講錯話，還可能被壞人拿去用——所以真正的本事不是盲目相信、也不是盲目害怕，而是<strong>清醒的判斷力</strong>。</p></div>
+    <div class="block p-block"><div class="label" style="color:#8AB8E8">Part 1 · Healthy Skepticism · 第一部分 · 健康的懷疑</div>
+      <p>LLMs sound confident because they predict <em>plausible</em> words, not because they know the truth — that's exactly the hallucination from Ch 29. Hype says they can do everything; reality says: powerful, but unreliable. Being skeptical is not being negative — it is the mindset of a good scientist and a good nurse: <strong>check before you trust</strong>. And reasonable people disagree about LLMs — some are enthusiastic, some are skeptical, some just don't like them. All of those views are legitimate; nobody has to love this technology.</p>
+      <p class="zh">LLM 講得很有自信，是因為它在預測<em>聽起來合理</em>的詞，不是因為它知道真相——這正是第 29 章的幻覺。炒作說它什麼都能做；現實是：很強，但不可靠。懷疑不是負面——那是好科學家、好護理師的心態：<strong>先查證，再相信</strong>。而且大家對 LLM 本來就意見不同——有人熱情、有人懷疑、有人就是不喜歡——這些看法全都合理，沒有人非得愛上這項科技不可。</p></div>
+    <div class="block p-block"><div class="label" style="color:#E89AC4">Part 2 · Fewer Hallucinations · 第二部分 · 怎麼讓它少胡說八道</div>
+      <p>You can't remove hallucination completely, but you can shrink it a lot. <strong>Grounding:</strong> connect the model to real sources with RAG (book Ch 19), so it reads facts instead of inventing them. Ask it to <strong>cite its sources</strong>. Run <strong>evals</strong> that catch wrong answers (Ch 10). Feed it <strong>cleaner data</strong> (Ch 13). Use <strong>verifiable rewards</strong> (Ch 19) that only pay for checkable right answers. Teach it to say <strong>“I don't know.”</strong> And keep a <strong>human in the loop</strong> for high-stakes decisions — medical, legal, money.</p>
+      <p class="zh">幻覺沒辦法完全消滅，但可以大幅減少。<strong>接地氣（grounding）：</strong>用 RAG（本書第 19 章）把模型接上真實資料，讓它讀事實，而不是自己編。要它<strong>附上來源</strong>。用<strong>評估</strong>抓出錯誤答案（第 10 章）。餵它<strong>更乾淨的資料</strong>（第 13 章）。用<strong>可驗證的獎勵</strong>（第 19 章），只有查證得出是對的答案才給獎勵。教它說<strong>「我不知道」</strong>。重大的決定——醫療、法律、金錢——一定要<strong>有人把關</strong>。</p></div>
+    <div class="block p-block"><div class="label" style="color:#9AD17A">Part 3 · Real Positive Impact · 第三部分 · 真正的正面影響</div>
+      <p>Not hype — concrete help for concrete people: nurses spending less time on paperwork and more time with patients; patients finally understanding their own medical information in plain language; kids who can't afford a tutor, learning with a patient one; people with disabilities communicating more easily; scientists finding new drugs and folding proteins faster. The test is simple: <strong>can you point to a real person whose day got better?</strong></p>
+      <p class="zh">不是喊口號——是具體的人得到具體的幫助：護理師少寫一點文書、多一點時間陪病人；病人用白話真的聽懂自己的醫療資訊；付不起家教的孩子，有一個有耐心的老師；身心障礙者溝通更順利；科學家更快找到新藥、解出蛋白質結構。檢驗方法很簡單：<strong>你能不能指出一個真實的人，他的一天因為它變好了？</strong></p></div>
+    <div class="block p-block"><div class="label" style="color:#F0905A">Part 4 · Withholding Access · 第四部分 · 擋下壞人，別讓災難發生</div>
+      <p>Some people would use AI to hurt others — developing weapons, launching cyberattacks, running scams at scale. The field's answer is prevention, built in layers: <strong>safety training</strong>, so models learn to refuse harmful requests; <strong>red-teaming</strong> — experts attack the model on purpose to find the holes first, like a fire drill; <strong>evals</strong> that test for dangerous capabilities before release; <strong>access controls</strong> — API gating and staged release, so powerful models roll out gradually, not all at once; <strong>monitoring</strong> how the tools are used; and <strong>laws and policy</strong>. The honest tension: open models help everyone learn, but once released they can't be taken back; closed models can be controlled, but they concentrate power. There is no perfect answer yet — which is exactly why judgment (Ch 15) matters.</p>
+      <p class="zh">有些人會想拿 AI 去傷害別人——開發武器、發動網路攻擊、或是大規模詐騙。這個領域的答案是預防，而且是一層一層建：<strong>安全訓練</strong>，讓模型學會拒絕有害的要求；<strong>紅隊測試</strong>——專家故意攻擊模型，先把漏洞找出來，像消防演習一樣；發布前先用<strong>評估</strong>測它有沒有危險能力；<strong>存取控管</strong>——API 審核、分階段釋出，強大的模型慢慢放出來，不是一次全開；<strong>監測</strong>工具被怎麼使用；還有<strong>法律與政策</strong>。老實說，這裡有個兩難：開放的模型讓大家都能學，但放出去就收不回來；封閉的模型管得住，但權力會集中。目前沒有完美答案——這正是為什麼判斷力（第 15 章）這麼重要。</p></div>
+    <div class="block b-rem"><div class="label">Build this · 做這個</div>
+      <p>Worth building — real help, for real people:</p>
+      <p class="zh">值得做的例子——真實的幫助，給真實的人：</p>
+      <ul>
+        <li>A helper that does nurses' paperwork, so they get time back with patients <span class="zh">幫護理師處理文書，把時間還給病人</span></li>
+        <li>Medical information explained in plain language patients understand <span class="zh">用白話解釋醫療資訊，讓病人聽得懂</span></li>
+        <li>A patient tutor for kids who can't afford one <span class="zh">給付不起家教的孩子一個有耐心的家教</span></li>
+        <li>A communication aid for people with disabilities <span class="zh">幫身心障礙者溝通的輔助工具</span></li>
+        <li>A translator for low-resource languages <span class="zh">資源稀少語言的翻譯工具</span></li>
+        <li>A research assistant that speeds up drug discovery <span class="zh">加速藥物研發的研究助理</span></li>
+        <li>A tool that helps small shops and farmers with pricing and planning <span class="zh">幫小店家和農民做定價與規劃的工具</span></li>
+      </ul>
+    </div>
+    <div class="block b-avoid"><div class="label">Don't build this · 別做這個</div>
+      <p>Cases to avoid — if a project looks like this, don't make it:</p>
+      <p class="zh">要避開的例子——如果一個專案長這樣，就別做：</p>
+      <ul>
+        <li>Autonomous weapons or targeting systems <span class="zh">自主武器或目標鎖定系統</span></li>
+        <li>Mass surveillance and tracking of protesters <span class="zh">大規模監控與追蹤抗議者</span></li>
+        <li>Deepfake impersonation for scams <span class="zh">用深偽冒充他人進行詐騙</span></li>
+        <li>Feeds designed to addict children <span class="zh">設計來讓小孩上癮的內容推播</span></li>
+        <li>Hiring tools that silently discriminate <span class="zh">會暗中歧視的徵才工具</span></li>
+        <li>AI that writes fake reviews or manipulates public opinion <span class="zh">寫假評論、操弄輿論的 AI</span></li>
+        <li>Fully automated medical diagnosis with no human checking <span class="zh">完全自動、沒有人把關的醫療診斷</span></li>
+        <li>Predatory targeting of vulnerable people for loans or scams <span class="zh">鎖定弱勢族群推銷貸款或詐騙</span></li>
+      </ul>
+    </div>
+    <div class="block p-block"><div class="label" style="color:#5FC9B0">Different Perspectives · 不同的看法</div>
+      <p>People genuinely disagree about LLMs — and all of it is legitimate. Some weigh <strong>safety</strong> most: weapons are how you protect yourself. Some weigh <strong>freedom</strong> most: weapons get turned on people. And some weigh <strong>who gets to decide</strong>: a machine shouldn't decide life and death. Nobody is simply “wrong” here — they are ranking different values.</p>
+      <p class="zh">大家對 LLM 的意見真的不一樣——而且全都合理。有人最看重<strong>安全</strong>：武器就是保護自己的方式。有人最看重<strong>自由</strong>：武器會被拿來對付人民。有人最看重<strong>誰有權決定</strong>：機器不該決定生死。這裡沒有誰「就是錯了」——大家只是在給不同的價值排順序。</p>
+      <p>It also depends on different countries' values. The <strong>United States</strong> weighs the individual right to self-defense heavily. <strong>Europe</strong> weighs precaution and privacy more — the EU AI Act outright bans certain uses. <strong>Taiwan and East Asia</strong> weigh collective safety and social harmony more. And every country faces different threats, so of course the answers differ.</p>
+      <p class="zh">這也跟不同國家的價值觀有關。<strong>美國</strong>很看重個人自衛的權利。<strong>歐洲</strong>更看重預防風險跟隱私——歐盟的 AI 法案直接禁掉某些用法。<strong>台灣跟東亞</strong>更看重集體安全與社會和諧。再加上每個國家面對的威脅也不一樣，答案當然不會一樣。</p>
+      <p>So there is no single global answer to “should we build this?” — which is also why international coordination is so hard. This chapter doesn't pick a side; it lays out the angles so you can think for yourself.</p>
+      <p class="zh">所以「該不該做」沒有全球統一的答案——這也是國際協調這麼難的原因。這一章不選邊站，它把各種角度擺出來，讓你自己想。</p></div>
+    <div class="block p-block"><div class="label" style="color:#E89AC4">A Guideline from Game Theory · 賽局理論給的指南</div>
+      <p>So is there any guideline for what is better? Game theory gives one — and it applies well here. The core problem: everyone would prefer a safe world, but each side is afraid the other will race ahead — so everyone races. That's the <strong>Prisoner's Dilemma</strong> （囚徒困境）: what is rational for one player is bad for everybody. An <strong>arms race</strong> （軍備競賽） has the same shape: nobody wants autonomous weapons everywhere, but nobody wants to be the only one without them.</p>
+      <p class="zh">那有沒有一個「什麼比較好」的指南？賽局理論給了一個——而且在這裡很適用。核心問題是：大家都想要一個安全的世界，但每一方都怕對方搶先——所以大家一起衝。這就是<strong>囚徒困境</strong>：對單一玩家理性的選擇，對所有人都是壞結果。<strong>軍備競賽</strong>也是同一個形狀：沒有人想要自主武器到處都是，但也沒有人想當唯一沒有的那一個。</p>
+      <p>Like a classroom where everyone stands up to see the board better — now nobody can see, and everyone is more tired. Standing was rational for each student, and terrible for the class. That is the AI race without coordination.</p>
+      <p class="zh">像一間教室，大家都站起來想把黑板看清楚——結果沒有人看得到，而且每個人都更累。站起來對每個學生都是理性的，對全班卻是災難。沒有協調的 AI 競賽，就是這樣。</p>
+      <p>The guideline: don't just ask everyone to “be good” — that fails, because the game rewards racing. <strong>Change the game</strong>, so doing the right thing is also the winning move:</p>
+      <p class="zh">指南是這樣：不要只叫大家「乖一點」——那行不通，因為這個賽局獎勵的是衝刺。要<strong>改變遊戲規則</strong>，讓做對的事同時也是會贏的選擇：</p>
+      <ol style="margin:6px 0 2px;padding-left:22px">
+        <li><strong>Transparency 透明</strong> — shared evals and published safety results, so cheating is visible to everyone. <span class="zh">共享評估、公開安全結果，讓作弊無所遁形。</span></li>
+        <li><strong>Verification 查核</strong> — independent checks, like nuclear inspectors: trust, but verify. <span class="zh">獨立查核，像核武檢查員一樣：信任，但要驗證。</span></li>
+        <li><strong>Agreements with consequences 有後果的協議</strong> — treaties and standards with teeth, so defecting costs something. <span class="zh">有牙齒的條約與標準，讓背叛付出代價。</span></li>
+        <li><strong>Repeated interaction 重複互動</strong> — labs and countries meet again and again, so reputation matters. In game theory this is tit-for-tat: cooperate, and punish defection next round. <span class="zh">實驗室與國家一次次見面，名聲就變重要了。賽局理論叫這招以牙還牙：你合作，我就合作；你背叛，下一輪就懲罰你。</span></li>
+        <li><strong>Safety by default 預設安全</strong> — build guardrails into the tools themselves, so the safe path is the easy path. <span class="zh">把護欄直接做進工具裡，讓安全的路變成最省力的路。</span></li>
+      </ol>
+      <p>And this is where gathering around comes in. In game theory, players who can talk to each other and meet repeatedly cooperate far more than isolated players who only guess what the other side will do. Gathering around — AI safety summits, treaties, standards bodies, labs and countries sitting at the same table — is itself part of the answer: communication turns a blind guessing game into a coordination game, where agreeing on the good outcome becomes possible.</p>
+      <p class="zh">這也是為什麼「聚在一起想辦法」這麼重要。在賽局理論裡，能對話、能反覆見面的玩家，合作得比只能互相猜測的孤立玩家多得多。聚在一起——AI 安全高峰會、條約、標準組織、實驗室與國家坐在同一張桌子前——本身就是答案的一部分：溝通把「盲猜遊戲」變成「協調遊戲」，大家才有可能一起同意那個好的結果。</p>
+      <p>Game theory doesn't hand down one moral answer — it shows <strong>why</strong> good intentions fail, and <strong>what</strong> would actually change behavior. The better move isn't hoping everyone cooperates; it's designing the game so cooperation wins.</p>
+      <p class="zh">賽局理論不會直接給你一個道德答案——它告訴你好意<strong>為什麼</strong>會失敗，以及<strong>什麼</strong>才真的能改變行為。比較好的做法，不是希望大家都合作，而是把遊戲設計成：合作才是會贏的那一步。</p></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>A kitchen knife. It cooks dinner — and it can hurt someone. The answer was never to ban knives: it's good handles, clear rules, and a locked drawer where kids can't reach. LLMs are the same: build the tool well, set the rules, and keep the dangerous uses locked away.</p>
+      <p class="zh">廚房的刀。刀可以煮晚餐——也可以傷人。答案從來不是禁刀，而是：好握的刀柄、清楚的規則、還有小孩碰不到的上鎖抽屜。LLM 也一樣：把工具做好、把規則定好、把危險的用法鎖起來。</p></div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Two small exercises. First: pick one factual claim an LLM gave you this week and check it against a real source — was it right? Second: write down one job you would trust an LLM to do alone, and one job you would never let it do without a human checking.</p>
+      <p class="zh">兩個小練習。第一：挑一句這週 LLM 給你的事實說法，拿去跟真實來源對照——它對嗎？第二：寫下一個你敢讓 LLM 自己做的工作，和一個你絕對不會讓它在沒人把關下做的工作。</p>
+      <p>One more, with game theory: pick one real AI decision — for example, should a lab publish a powerful model openly? Map the players, their choices, and what each side gains. Who cooperates, who defects — and what would change the payoffs?</p>
+      <p class="zh">再加一個，用賽局理論想：挑一個真實的 AI 決定——例如，實驗室該不該把強大的模型公開釋出？把玩家列出來、他們的選擇列出來、每一方各得到什麼。誰合作、誰背叛——又是什麼能改變這些報酬？</p></div>
+    <div class="block p-block"><div class="label" style="color:#F2C94C">Think in advance · 先想一步</div>
+      <p>This chapter isn't here to convince anyone that LLMs are good. It's here to think in advance: what could go right, what could go wrong, and what guardrails to build — <strong>before</strong> the problems arrive, not after.</p>
+      <p class="zh">這一章不是要說服任何人 LLM 很好。它是為了先想一步：什麼可能變好、什麼可能出錯、護欄要先建什麼——在問題來<strong>之前</strong>想，而不是之後。</p></div>
+    <div class="block p-block"><div class="label" style="color:#9AD17A">One Recommendation · 一個建議</div>
+      <p><strong>The Principle · 原則</strong></p>
+      <p>The line isn't offense vs defense — it's whether a human makes the decision, and whether a human can be held responsible. If a machine decides whom to kill on its own, that's a no.</p>
+      <p class="zh">線不在攻擊或自衛，而在「是不是人在做決定、能不能有人負責」。只要是機器自己決定殺誰，就不行。</p>
+      <p><strong>I Would Allow · 我會允許 ✅</strong></p>
+      <ul>
+        <li>AI that helps humans decide — early warning, threat detection, intelligence analysis, with a human making the final call <span class="zh">幫人判斷的 AI — 預警、威脅偵測、分析情報，最後決定是人做的</span></li>
+        <li>Human-supervised interception — shooting down incoming missiles or drones, where the target is a weapon, not a person, and a human authorizes it <span class="zh">有人監督的攔截系統 — 打下來襲的飛彈或無人機，目標是武器不是人，而且有人授權</span></li>
+        <li>AI for protection — cyber-defense (guarding systems, not attacking), treaty monitoring, disaster response <span class="zh">保護用的 AI — 網路防禦、條約監控、災難應變</span></li>
+        <li>AI that targets no one — medical triage, infrastructure protection <span class="zh">不針對任何人的 AI — 醫療分流、基礎設施保護</span></li>
+      </ul>
+      <p><strong>I Would Not Allow · 我不會允許 ❌</strong></p>
+      <ul>
+        <li>Machines deciding to kill a person on their own — autonomous targeting and firing, ever <span class="zh">機器自己決定殺人 — 自主選目標、自主開火，永遠不行</span></li>
+        <li>AI built to attack civilian infrastructure — cyberattacks on hospitals, power grids, elections <span class="zh">攻擊平民設施的 AI — 癱瘓醫院、電網、選舉系統的網路攻擊</span></li>
+        <li>Systems no one can be accountable for — if no specific human can be held responsible for what it does, it shouldn't be deployed <span class="zh">沒人能負責的系統 — 出事了找不到一個具體的人負責，就不該部署</span></li>
+        <li>Fire-and-forget killing machines — autonomous weapons no one can stop once launched <span class="zh">發射後收不回來的殺人機器 — 一旦啟動就沒人能停下來的自主武器</span></li>
+      </ul>
+      <p><strong>Self-Defense · 自衛武器</strong></p>
+      <p>Two conditions — a human decides, and the target is an incoming weapon (not a person) — then allow. If the machine picks human targets itself, no, even if it's called self-defense. The label doesn't matter; the mechanism does.</p>
+      <p class="zh">看兩個條件：有人做決定 + 目標是來襲的武器，那就允許；機器自己挑人打，就算說是自衛也不行。標籤不重要，機制才重要。</p>
+      <p><strong>The Reality Check · 現實問題</strong></p>
+      <p>These rules only work if they're shared. One country restraining itself while others race ahead is the Prisoner's Dilemma — so push for international agreement (like a treaty banning autonomous lethal targeting), plus verification and transparency, so following the rules becomes the winning move.</p>
+      <p class="zh">這些規則只有大家一起遵守才有用。一個國家自己克制、別人狂做，就是囚徒困境 — 所以要推動國際協議，加上查核跟透明，讓遵守變成贏的選擇。</p>
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px">
+        <p style="margin-top:0"><strong>Simple enough for a 10-year-old · 連十歲都懂</strong></p>
+        <p>Here is one simple rule. Even a kid can use it:</p>
+        <p class="zh">這裡有一個很簡單的規則，連小朋友都懂：</p>
+        <p><strong>A robot can help a person decide. A robot can never decide to hurt someone by itself.</strong></p>
+        <p class="zh"><strong>機器人可以幫人做決定，但永遠不能自己決定傷害人。</strong></p>
+        <p><strong>Can do · 可以做 ✅</strong></p>
+        <ul>
+          <li>Help people see danger coming — like a lookout on a ship. <span class="zh">像船上的瞭望員，幫人看見危險。</span></li>
+          <li>Stop a weapon that is already flying toward you — like catching a ball someone threw at you. <span class="zh">像接住別人丟來的球。</span></li>
+          <li>Protect computers, hospitals, and power stations from attacks. <span class="zh">保護電腦、醫院、發電廠，不被攻擊。</span></li>
+          <li>Help doctors, firefighters, and rescue workers save people. <span class="zh">幫醫生、消防員和救難人員救人。</span></li>
+        </ul>
+        <p><strong>Can't do · 不可以做 ❌</strong></p>
+        <ul>
+          <li>Pick a person and hurt them by itself. <span class="zh">自己選一個人來傷害。</span></li>
+          <li>Attack hospitals, schools, or power stations. <span class="zh">攻擊醫院、學校、發電廠。</span></li>
+          <li>Any weapon where nobody is responsible — “the robot did it” is never an excuse. <span class="zh">沒有人負責的武器——「是機器人做的」永遠不是藉口。</span></li>
+          <li>A weapon that nobody can stop once it starts. <span class="zh">一旦啟動，就沒人能停下來的武器。</span></li>
+        </ul>
+        <p>Self-defense is fine when a person decides, and the target is a weapon flying in. It is not fine when the machine picks a person by itself. The name does not matter. Who decides — that is what matters.</p>
+        <p class="zh" style="margin-bottom:0">自衛可以，但要由人決定，而且目標是飛來的武器。機器自己挑人打，就不行。名字不重要，誰做決定才重要。</p>
+      </div></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Be skeptical, ground it in real sources, measure real impact, and keep the guardrails strong.</p>
+      <p class="zh">保持懷疑、用真實資料接地氣、看真實的影響、把護欄建好。</p></div>
+    <button class="done-btn" type="button" data-done="31" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+  </div>
+</section>
+
+<!-- ============ PART VII ============ -->
+<section class="part" aria-labelledby="part7">
+  <div class="part-head"><h2 id="part7">Part VII — Bonus Chapter</h2><span class="zh">第七篇 · 加碼章節</span></div>
+  <div class="grid">
+
+  <!-- CH 32 -->
+  <article class="card" data-ch="32">
+    <div class="card-top"><div class="ch-num c32">32</div>
+      <h3>Debugging RL <span class="zh">幫 RL 找問題</span></h3></div>
+    <div class="diagram" role="img" aria-label="A small helicopter under a magnifying glass, next to a three-item checklist: simulator, reward, algorithm">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="134" rx="130" ry="11" fill="#F5EAD8" opacity=".13"/>
+        <rect x="220" y="18" width="88" height="102" rx="8" fill="#F7EFE0" stroke="#26221C" stroke-width="2"/>
+        <path d="M220 26 a8 8 0 0 1 8 -8 h72 a8 8 0 0 1 8 8 v14 h-88 z" fill="#F0905A"/>
+        <text x="264" y="33" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF7EC">3 CHECKS</text>
+        <g stroke="#26221C" stroke-width="2">
+          <rect x="230" y="50" width="14" height="14" rx="3" fill="#FFFFFF"/>
+          <rect x="230" y="76" width="14" height="14" rx="3" fill="#FFFFFF"/>
+          <rect x="230" y="102" width="14" height="14" rx="3" fill="#FFFFFF"/>
+        </g>
+        <path d="M233 57 l4 4 l7 -8" fill="none" stroke="#3F7A1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M233 83 l4 4 l7 -8" fill="none" stroke="#3F7A1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M233 109 l4 4 l7 -8" fill="none" stroke="#3F7A1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g font-size="9" font-weight="bold" fill="#2E241A">
+          <text x="250" y="61">SIMULATOR</text>
+          <text x="250" y="87">REWARD</text>
+          <text x="250" y="113">ALGORITHM</text>
+        </g>
+        <polygon points="28,70 82,63 82,79 28,86" fill="#F2C94C" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="20,52 36,55 34,90 18,88" fill="#E86A5E" stroke="#26221C" stroke-width="2" stroke-linejoin="round"/>
+        <g stroke="#26221C" stroke-width="2.5" stroke-linecap="round"><line x1="27" y1="58" x2="27" y2="84"/><line x1="18" y1="71" x2="36" y2="71"/></g>
+        <ellipse cx="112" cy="74" rx="44" ry="29" fill="#F0905A" stroke="#26221C" stroke-width="2"/>
+        <ellipse cx="130" cy="67" rx="21" ry="17" fill="#BFE3F2" stroke="#26221C" stroke-width="2"/>
+        <path d="M120 58 q8 -6 16 -2" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <circle cx="96" cy="82" r="5" fill="#F2C94C" stroke="#26221C" stroke-width="1.6"/>
+        <rect x="107" y="40" width="7" height="12" fill="#4A4E59" stroke="#26221C" stroke-width="1.6"/>
+        <line x1="48" y1="38" x2="176" y2="38" stroke="#26221C" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="110" cy="38" r="6" fill="#F2C94C" stroke="#26221C" stroke-width="2"/>
+        <g stroke="#26221C" stroke-width="2.5" stroke-linecap="round"><line x1="88" y1="100" x2="82" y2="112"/><line x1="132" y1="100" x2="138" y2="112"/></g>
+        <line x1="66" y1="114" x2="154" y2="114" stroke="#26221C" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="112" cy="74" r="46" fill="#8AB8E8" opacity=".22" stroke="#26221C" stroke-width="3"/>
+        <line x1="144" y1="106" x2="172" y2="132" stroke="#B87B45" stroke-width="9" stroke-linecap="round"/>
+        <line x1="144" y1="106" x2="172" y2="132" stroke="#26221C" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+        <text x="150" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9BDC6">DON'T GUESS — TEST IT 不要用猜的，用檢查的</text>
+      </svg>
+    </div>
+    <div class="block b-one"><div class="label">In one sentence · 一句話</div>
+      <p>When your RL agent fails, don't guess — the problem is one of three parts (the <strong>simulator</strong>, the <strong>reward function</strong>, or the <strong>RL algorithm</strong>), and three simple checks tell you which one.</p>
+      <p class="zh">當你的 RL agent 失敗時，不要用猜的——問題一定出在三個部分之一（<strong>模擬器</strong>、<strong>獎勵函數</strong>、或 <strong>RL 演算法</strong>），三個簡單的檢查就能告訴你是哪一個。</p></div>
+    <div class="block b-core"><div class="label">Core concepts · 核心概念 — What you need to know · 你一定要知道的</div>
+      <p>The six takeaways to walk away with from this lecture:</p>
+      <p class="zh">這堂課要帶走的六個重點：</p>
+      <ol>
+        <li><strong>The 3-check debugging method · 三個檢查法</strong> — the heart of the lecture: when RL fails, the problem is the simulator, the reward function, or the algorithm. Run the three checks to find which one, instead of guessing. <span class="zh">這堂課的核心：RL 失敗時，問題就出在模擬器、獎勵函數、或演算法。用三個檢查找出是哪一個，不要用猜的。</span></li>
+        <li><strong>Policy search · 直接調策略</strong> — tune the policy directly instead of first estimating a value function; sometimes the policy is far simpler than the value function. <span class="zh">直接調整策略本身，不用先估計價值函數；有時候，策略比價值函數簡單得多。</span></li>
+        <li><strong>REINFORCE</strong> — a good trajectory → increase the probability of its actions; a bad trajectory → decrease it. Simple, but high-variance and noisy — it needs many samples. <span class="zh">這一趟表現好 → 提高那些動作的機率；表現差 → 降低。很簡單，但變異很大、雜訊很多，需要很多樣本。</span></li>
+        <li><strong>POMDP + belief state · 信念狀態</strong> — the agent never sees the full state (a robot sees only what its camera sees), so it maintains a probability distribution — a best guess — over the true state. <span class="zh">Agent 永遠看不到完整的狀態（機器人只看得到攝影機看到的東西），所以它維持一個機率分佈——對真實狀態的最佳猜測。</span></li>
+        <li><strong>Pegasus</strong> — fix the random seeds so every policy faces the exact same scenarios: a fair comparison, and a deterministic optimization problem. <span class="zh">把隨機種子固定下來，讓每個策略面對完全一樣的情境：比較才公平，最佳化也變成確定的問題。</span></li>
+        <li><strong>Ng's closing lesson · Ng 的結語</strong> — tools matter less than knowing when and how to use them; debugging and diagnostics are what separate people who make ML work from those who don't. <span class="zh">工具不如「知道什麼時候用、怎麼用」重要；會不會除錯和診斷，正是能把 ML 做成功的人和做不起來的人之間的差別。</span></li>
+      </ol></div>
+    <div class="block b-life"><div class="label">Real life · 生活比喻</div>
+      <p>Like a doctor diagnosing a patient — a good doctor doesn't just try random medicine; she runs tests to rule out one cause at a time. Or a self-driving car that drives perfectly in the video game but crashes on the real road: is the game wrong, is the score wrong, or is the driver (the algorithm) not learning well enough?</p>
+      <p class="zh">像醫生幫病人找病因——好醫生不會隨便試藥，她會做檢查，一次排除一個可能的原因。或者像一台自駕車，在電玩遊戲裡開得完美，上了真實道路卻撞車：是遊戲錯了、計分方式錯了，還是駕駛（演算法）學得不夠好？</p></div>
+    <div class="block p-block"><div class="label" style="color:#F0905A">The Three Checks · 三個檢查 — The Helicopter Test · 直升機檢查法</div>
+      <p>The lecture's example: an RL helicopter that keeps crashing. Assume a human pilot who flies it well — that human is your measuring stick. This is the same habit as evals (Ch 10) and the diagnosing eye from Taste &amp; Judgment (Ch 15): compare, don't guess.</p>
+      <p class="zh">這堂課的例子：一架 RL 學飛的直升機一直墜機。先假設有一位人類飛行員飛得很好——這位人類就是你的量尺。這跟評估（第 10 章）和品味與判斷力（第 15 章）裡的診斷眼光是同一種習慣：用比較的，不要用猜的。</p>
+      <p><strong>Check 1 — Is the simulator good enough?</strong> Compare the learned policy in the simulator vs on the real helicopter. Flies well in the game, crashes in real life → the simulator doesn't match reality. <strong>Fix the simulator</strong> — build a better model of the real world.</p>
+      <p class="zh"><strong>檢查 1 — 模擬器夠好嗎？</strong>比較學到的策略在模擬器裡和在真實直升機上的表現。在遊戲裡飛得好、真實世界卻墜機 → 模擬器跟現實對不起來。<strong>修模擬器</strong>——把真實世界的模型做得更準。</p>
+      <p><strong>Check 2 — Is the reward function right?</strong> Compare the human pilot's reward vs the RL pilot's reward, both scored by your reward function. If the human flies better but scores <em>lower</em> than the RL pilot, your reward function measures the wrong thing — the algorithm maximized the score, but the score isn't what you actually want. <strong>Fix the reward function.</strong> This is exactly Ch 19's reward hacking — the cheat code: the agent found a way to score high without doing the real job.</p>
+      <p class="zh"><strong>檢查 2 — 獎勵函數對嗎？</strong>用你的獎勵函數，同時幫人類飛行員和 RL 飛行員計分，再比較。如果人類飛得比較好，分數卻比 RL <em>低</em>，代表你的獎勵函數量錯了東西——演算法把分數衝到最高了，但那個分數不是你真正想要的。<strong>修獎勵函數。</strong>這正是第 19 章的 reward hacking（獎勵駭客）——那個作弊密技：agent 找到了一個不用做真正的工作、也能拿高分的方法。</p>
+      <p><strong>Check 3 — Is the RL algorithm doing its job?</strong> If the human pilot scores <em>higher</em> than the RL pilot, the algorithm failed to find the best policy — the score is fine, the learning is the problem. <strong>Fix the algorithm</strong> — more training, better optimization, or a bigger, more flexible policy class.</p>
+      <p class="zh"><strong>檢查 3 — RL 演算法有做好它的工作嗎？</strong>如果人類飛行員的分數比 RL 飛行員<em>高</em>，代表演算法沒有找到最好的策略——分數沒問題，問題出在學習本身。<strong>修演算法</strong>——訓練久一點、用更好的最佳化方法，或換一個更大、更有彈性的策略類別。</p>
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px">
+        <p style="margin-top:0"><strong>The decision flow · 判斷流程</strong></p>
+        <p>Bad in real life? → <strong>Check the simulator.</strong><br>Human flies better but scores lower? → <strong>Check the reward.</strong><br>Human scores higher? → <strong>Check the algorithm.</strong></p>
+        <p class="zh" style="margin-bottom:0">真實世界表現不好？→ <strong>檢查模擬器。</strong><br>人類飛得比較好，分數卻比較低？→ <strong>檢查獎勵函數。</strong><br>人類分數比較高？→ <strong>檢查演算法。</strong></p>
+      </div>
+    </div>
+    <div class="block p-block"><div class="label" style="color:#5FC9B0">Also from the Lecture · 課堂其他重點</div>
+      <p><strong>Policy search · 策略搜尋:</strong> instead of first estimating how good every state is (the value function), tune the policy directly — like adjusting the steering rule itself (“turn proportional to how far off-center you are”) instead of first scoring every possible road. Sometimes the policy is much simpler than the value function.</p>
+      <p class="zh"><strong>策略搜尋：</strong>不用先估計每個狀態有多好（價值函數），直接調整策略本身——像直接調整轉向規則（「偏離中心多少，就轉多少」），而不是先幫每條可能的路打分數。有時候，策略比價值函數簡單得多。</p>
+      <p><strong>REINFORCE:</strong> run the policy; if the trip went well (high total reward), do more of those actions; if it went badly, do less. Simple, but noisy — like learning to cook from a few dinners where you can't tell which ingredient made it good. It needs lots of tries.</p>
+      <p class="zh"><strong>REINFORCE：</strong>先跑一次策略；這一趟表現好（總獎勵高），就多做那些動作；表現差，就少做。很簡單，但雜訊很大——像只靠幾頓晚餐學做菜，你分不出到底是哪個食材讓它好吃。它需要大量的嘗試。</p>
+      <p><strong>POMDP (partially observable) · 部分可觀察:</strong> the robot only sees what its camera sees — it never knows the full state, so it keeps a “belief” (a best guess with probabilities) about what's really going on. Like driving with a foggy windshield: you don't see the whole road, you guess where things are.</p>
+      <p class="zh"><strong>POMDP（部分可觀察）：</strong>機器人只看得到它的攝影機看到的東西——它永遠不知道完整的狀態，所以它會維持一個「信念」（帶著機率的最佳猜測），猜真實世界到底是什麼樣子。像擋風玻璃起霧時開車：你看不到整條路，只能猜東西在哪裡。</p>
+      <p><strong>Pegasus:</strong> to compare two policies fairly, give them the <em>exact</em> same random test — fix the random seeds so both face identical scenarios. Like two students taking the same exam instead of two different exams.</p>
+      <p class="zh"><strong>Pegasus：</strong>要公平比較兩個策略，就給它們<em>完全一樣</em>的隨機考題——把隨機種子固定下來，讓兩邊面對一模一樣的情境。像兩個學生考同一份考卷，而不是各考各的。</p>
+    </div>
+    <div class="block b-try"><div class="label">Try it · 動手做</div>
+      <p>Think of one model or agent of yours that behaved badly (e.g., the tiny model, or an RL agent from Ch 19). Write down: which of the three parts do you suspect — simulator, reward, or algorithm — and one check that would prove it.</p>
+      <p class="zh">想一個你自己的、表現很差的模型或 agent（例如你的小模型，或第 19 章的 RL agent）。寫下來：你懷疑三個部分中的哪一個——模擬器、獎勵、還是演算法——以及一個能證明你的懷疑的檢查。</p>
+      <p>If you have no RL agent yet, use your SFT run: was the problem the data (the “world” it learned from), the score you judged it by, or the training itself?</p>
+      <p class="zh">如果你還沒有 RL agent，就用你的 SFT 來想：問題出在資料（它學習的那個「世界」）、你判斷它好壞的分數，還是訓練本身？</p></div>
+    <div class="block b-rem"><div class="label">Remember this · 記住這個</div>
+      <p>Andrew Ng's closing point — the tools matter, but knowing when and how to use them matters more. Much of the difference between people who make ML work and those who don't is debugging: don't guess what's broken, test it. Three checks, one answer.</p>
+      <p class="zh">Andrew Ng 的結語——工具很重要，但知道什麼時候用、怎麼用，更重要。能把 ML 做成功的人和做不起來的人，差別大多在除錯：不要猜哪裡壞了，去檢查它。三個檢查，一個答案。</p></div>
+    <p style="margin:0;font-size:.85rem;color:var(--ink2)">From Andrew Ng's CS229 Lecture 20 · 來自 Andrew Ng 的 CS229 第 20 講</p>
+    <button class="done-btn" type="button" data-done="32" aria-pressed="false">○ Mark done · 標記完成</button>
+  </article>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Finished all 32?</strong> You've walked the whole road: Python basics, tensors, the training loop, loss, gradients, tokens, your tiny model, SFT, LoRA, evals, data quality, shipping, the judgment that ties it together — the full frontier pipeline: pre-training, fine-tuning, post-training, and the RL environment where models learn by reward — and the big words of training: overfitting, learning rate, batches and epochs, the optimizer, honest data splits, embeddings, the Transformer, hyperparameters, inference and temperature, hallucination, and checkpoints — plus one epilogue on whether we can trust LLMs at all: skepticism, grounding, real impact, and guardrails — and one bonus chapter on debugging RL: don't guess what's broken, test it. The next rep is yours: build → look → ask why.</p>
+  <p><strong>32 章都走完了嗎？</strong>你已經走完整條路：Python 基礎、張量、訓練迴圈、損失、梯度、斷詞、你的小模型、SFT、LoRA、評估、資料品質、上架、把這一切串起來的判斷力——完整的前沿流程：預訓練、微調、後訓練，以及模型靠獎勵學習的 RL 環境——還有訓練的大詞：過擬合、學習率、批次與回合、優化器、誠實的資料切分、嵌入、Transformer、超參數、推理與溫度、幻覺、檢查點——一章結語，談我們能不能相信 LLM：懷疑、接地氣、真實影響與護欄——最後加碼一章，談幫 RL 找問題：不要猜哪裡壞了，去檢查它。下一個循環是你的：動手做 → 看結果 → 想為什麼。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = 'pytorch-training-done-v1';
+  var total = 32;
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ done = {}; }
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-done]'));
+  var text = document.getElementById('progressText');
+  var fill = document.getElementById('progressFill');
+
+  function render(){
+    var count = 0;
+    buttons.forEach(function(btn){
+      var ch = btn.getAttribute('data-done');
+      var isDone = !!done[ch];
+      if (isDone) count++;
+      btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      btn.textContent = isDone ? '✓ Done · 已完成' : '○ Mark done · 標記完成';
+      var card = btn.closest('.card');
+      if (card) card.classList.toggle('is-done', isDone);
+    });
+    text.textContent = count + ' / ' + total + ' done · 已完成 ' + count + ' / ' + total + ' 章';
+    fill.style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){}
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var ch = btn.getAttribute('data-done');
+      if (done[ch]) { delete done[ch]; } else { done[ch] = true; }
+      save(); render();
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    done = {}; save(); render();
+  });
+  render();
+})();
+</script>
+<script>
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.parentElement.querySelector('pre');
+      var text = pre ? pre.innerText : '';
+      function ok(){
+        btn.textContent = '✓ Copied · 已複製';
+        setTimeout(function(){ btn.textContent = 'Copy · 複製'; }, 1600);
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); ok(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
